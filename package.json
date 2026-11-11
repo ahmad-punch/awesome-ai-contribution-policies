@@ -1,11 +1,46 @@
 {
   "name": "awesome-ai-contribution-policies",
   "version": "0.1.0",
-  "private": true,
   "description": "A machine-readable dataset of how open source projects treat AI-assisted and agent-written contributions.",
+  "keywords": [
+    "ai",
+    "llm",
+    "ai-policy",
+    "open-source",
+    "contributing",
+    "coding-agents",
+    "dataset",
+    "cli"
+  ],
+  "homepage": "https://github.com/ahmad-punch/awesome-ai-contribution-policies#readme",
+  "bugs": {
+    "url": "https://github.com/ahmad-punch/awesome-ai-contribution-policies/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmad-punch/awesome-ai-contribution-policies.git"
+  },
   "license": "MIT AND CC-BY-4.0",
   "author": "Ahmad Salman Khan",
   "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./policies.json": "./policies.json",
+    "./schema.json": "./schema/policy.schema.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/",
+    "policies.json",
+    "schema/",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
   "engines": {
     "node": ">=20"
   },
@@ -13,7 +48,8 @@
     "validate": "node scripts/validate.mjs",
     "build": "node scripts/build-readme.mjs",
     "check-links": "node scripts/check-links.mjs",
-    "test": "node scripts/validate.mjs && node scripts/build-readme.mjs --check"
+    "test": "node scripts/validate.mjs && node scripts/build-readme.mjs --check && node --test",
+    "test:unit": "node --test"
   },
   "devDependencies": {
     "ajv": "^8.17.1"

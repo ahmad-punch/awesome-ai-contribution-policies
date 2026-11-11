@@ -4,19 +4,10 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { STANCES } from "../src/stances.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const README = join(root, "README.md");
-
-const STANCES = [
-  ["ban", "Ban", "AI-generated contributions are refused, sometimes with narrow exceptions."],
-  ["restricted", "Restricted", "AI may assist, but creating code or running agents is limited or forbidden."],
-  ["disclose-required", "Disclosure required", "AI help is allowed if you declare it in the format the project asks for."],
-  ["disclose-encouraged", "Disclosure encouraged", "AI help is allowed; declaring it is appreciated but optional."],
-  ["neutral", "Neutral", "The project addresses AI only through accountability or process rules."],
-  ["encouraged", "Encouraged", "The project actively welcomes AI-assisted work."],
-  ["no-policy", "No published policy", "No AI rule found in CONTRIBUTING, AGENTS.md or the PR template. Normal review rules apply."],
-];
 
 const ECOSYSTEM_LABELS = {
   "c-cpp": "C/C++",
