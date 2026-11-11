@@ -19,7 +19,7 @@ forbidden
 
 Projects disagree sharply about AI-written code. Some ban it, some want an `Assisted-by:` trailer, and some forbid exactly that trailer and want one sentence in the PR body instead. Getting it wrong gets a PR closed or an account blocked. The rules live in CONTRIBUTING files, AGENTS.md files, PR templates, mailing-list votes and blog posts. This repo collects them in one validated JSON file so people and tools can check before they open a PR.
 
-Every entry was last verified on or before 2026-10-21. Policies change fast; always read the linked source before contributing.
+Every entry was last verified on or before 2026-11-11. Policies change fast; always read the linked source before contributing.
 
 ## Summary
 
@@ -69,26 +69,26 @@ AI help is allowed if you declare it in the format the project asks for.
 
 | Project | Ecosystem | Disclosure format | Agents allowed | Gates | Source |
 |---|---|---|---|---|---|
-| [Apache Airflow](https://github.com/apache/airflow) | Python | Generated-by: disclosure | unknown | – | [github.com](https://github.com/apache/airflow) |
+| [Apache Airflow](https://github.com/apache/airflow) | Python | Generated-by: disclosure | unknown | – | [github.com](https://github.com/apache/airflow/blob/main/contributing-docs/05_pull_requests.rst#gen-ai-assisted-contributions) |
 | [Coder](https://github.com/coder/coder) | Go | PR description | supervised | AI-primary PRs need a human account and evidence of testing | [coder.com](https://coder.com/docs/about/contributing/AI_CONTRIBUTING) |
-| [crewAI](https://github.com/crewAIInc/crewAI) | Python | llm-generated label on the PR | unknown | linked open issue | [github.com](https://github.com/crewAIInc/crewAI) |
+| [crewAI](https://github.com/crewAIInc/crewAI) | Python | llm-generated label on the PR | unknown | linked open issue | [github.com](https://github.com/crewAIInc/crewAI/blob/main/.github/CONTRIBUTING.md) |
 | [Django](https://github.com/django/django) | Python | PR description: tool, version and usage | unknown | – | [docs.djangoproject.com](https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/submitting-patches/) |
 | [Ghostty](https://github.com/ghostty-org/ghostty) | Zig | PR description: tool and extent | supervised | – | [raw.githubusercontent.com](https://raw.githubusercontent.com/ghostty-org/ghostty/main/AI_POLICY.md) |
-| [Haystack](https://github.com/deepset-ai/haystack) | Python | Disclaimer in PR if fully AI-generated | unknown | one open PR until the first is approved | [github.com](https://github.com/deepset-ai/haystack) |
+| [Haystack](https://github.com/deepset-ai/haystack) | Python | Disclaimer in PR if fully AI-generated | unknown | one open PR until the first is approved | [github.com](https://github.com/deepset-ai/haystack/blob/main/CONTRIBUTING.md#using-ai-assistants-to-contribute) |
 | [Hugging Face Transformers](https://github.com/huggingface/transformers) | Python | PR description | unknown | wait for maintainer approval | [github.com](https://github.com/huggingface/transformers) |
 | [Kubeflow](https://github.com/kubeflow) | Multi | Assisted-by footer | supervised | – | [kubeflow.org](https://www.kubeflow.org/docs/about/ai_policy/) |
 | [Kubernetes](https://github.com/kubernetes/kubernetes) | Go | One sentence in the PR description | unknown | no large AI-generated PRs | [kubernetes.dev](https://www.kubernetes.dev/docs/guide/pull-requests/#ai-guidance) |
 | [Linux kernel](https://github.com/torvalds/linux) | C/C++ | Assisted-by: LLM [TOOL] commit trailer | supervised | – | [docs.kernel.org](https://docs.kernel.org/process/coding-assistants.html) |
 | [LLVM](https://github.com/llvm/llvm-project) | C/C++ | Assisted-by: commit trailer | supervised | no AI on good first issues | [llvm.org](https://llvm.org/docs/AIToolPolicy.html) |
-| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | Python | PR description | unknown | assigned by a maintainer or issue labelled help wanted | [github.com](https://github.com/modelcontextprotocol/python-sdk) |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | Python | PR description | unknown | assigned by a maintainer or issue labelled help wanted | [github.com](https://github.com/modelcontextprotocol/python-sdk/blob/main/CONTRIBUTING.md#ai-assisted-contributions) |
 | Mesa (`gitlab.freedesktop.org/mesa/mesa`) | C/C++ | Assisted-by: TOOL (MODEL) or Generated-by: trailer | supervised | – | [docs.mesa3d.org](https://docs.mesa3d.org/submittingpatches.html) |
 | [Model Context Protocol (spec)](https://github.com/modelcontextprotocol/modelcontextprotocol) | Multi | PR description (free text, with extent) | supervised | – | [raw.githubusercontent.com](https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/AI_POLICY.md) |
 | [Node.js](https://github.com/nodejs/node) | JS/TS | Assisted-By trailer (proposed) | unknown | – | [hackmd.io](https://hackmd.io/@openjs-nodejs/r1K17WfjZg) |
 | [PostHog](https://github.com/PostHog/posthog) | Python | "Agent context" section of the PR template | supervised | – | [raw.githubusercontent.com](https://raw.githubusercontent.com/PostHog/posthog/master/AI_POLICY.md) |
 | [posthog-js](https://github.com/PostHog/posthog-js) | JS/TS | PR template: agent and model | supervised | – | [github.com](https://github.com/PostHog/posthog-js/blob/main/AI_POLICY.md) |
-| [pytest](https://github.com/pytest-dev/pytest) | Python | Co-authored-by trailer | supervised | – | [github.com](https://github.com/pytest-dev/pytest) |
+| [pytest](https://github.com/pytest-dev/pytest) | Python | Co-authored-by trailer | supervised | – | [github.com](https://github.com/pytest-dev/pytest/blob/main/CONTRIBUTING.rst#aillm-assisted-contributions-policy) |
 | [Storybook](https://github.com/storybookjs/storybook) | JS/TS | PR description: name the AI tool | supervised | – | [storybook.js.org](https://storybook.js.org/docs/10.4/contribute.md) |
-| [vLLM](https://github.com/vllm-project/vllm) | Python | PR description plus test evidence | supervised | – | [github.com](https://github.com/vllm-project/vllm) |
+| [vLLM](https://github.com/vllm-project/vllm) | Python | PR description plus test evidence | supervised | – | [github.com](https://github.com/vllm-project/vllm/blob/main/AGENTS.md) |
 
 ### Disclosure encouraged
 
@@ -106,23 +106,23 @@ The project addresses AI only through accountability or process rules.
 
 | Project | Ecosystem | Disclosure format | Agents allowed | Gates | Source |
 |---|---|---|---|---|---|
-| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | JS/TS | none | unknown | approved issue | [github.com](https://github.com/Mintplex-Labs/anything-llm) |
-| [cal.diy (Cal.com)](https://github.com/calcom/cal.diy) | JS/TS | none | unknown | – | [github.com](https://github.com/calcom/cal.diy) |
+| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | JS/TS | none | unknown | approved issue | [github.com](https://github.com/Mintplex-Labs/anything-llm/blob/master/CONTRIBUTING.md) |
+| [cal.diy (Cal.com)](https://github.com/calcom/cal.diy) | JS/TS | none | unknown | – | [github.com](https://github.com/calcom/cal.diy/blob/main/CONTRIBUTING.md) |
 | [curl](https://github.com/curl/curl) | C/C++ | none | unknown | – | [curl.se](https://curl.se/docs/bugbounty.html) |
-| [Dify](https://github.com/langgenius/dify) | Python | none | unknown | – | [github.com](https://github.com/langgenius/dify) |
+| [Dify](https://github.com/langgenius/dify) | Python | none | unknown | – | [github.com](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md#ai-assisted-contributions) |
 | [Documenso](https://github.com/documenso/documenso) | JS/TS | none | unknown | – | [github.com](https://github.com/documenso/documenso) |
 | [LangChain](https://github.com/langchain-ai/langchain) | Python | none | unknown | assigned to a maintainer-approved issue | [docs.langchain.com](https://docs.langchain.com/oss/python/contributing/overview) |
 | [LangGraph](https://github.com/langchain-ai/langgraph) | Python | none | unknown | assigned to a maintainer-approved issue | [docs.langchain.com](https://docs.langchain.com/oss/python/contributing/overview) |
 | [Linux Foundation](https://github.com/linuxfoundation) | Foundation | none | unknown | – | [linuxfoundation.org](https://www.linuxfoundation.org/legal/generative-ai) |
-| [LiteLLM](https://github.com/BerriAI/litellm) | Python | none | unknown | – | [github.com](https://github.com/BerriAI/litellm) |
-| [LlamaIndex](https://github.com/run-llama/llama_index) | Python | none | unknown | – | [github.com](https://github.com/run-llama/llama_index) |
-| [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) | JS/TS | none | unknown | comment on the issue to get assigned | [github.com](https://github.com/modelcontextprotocol/typescript-sdk) |
+| [LiteLLM](https://github.com/BerriAI/litellm) | Python | none | unknown | – | [github.com](https://github.com/BerriAI/litellm/blob/main/AGENTS.md) |
+| [LlamaIndex](https://github.com/run-llama/llama_index) | Python | none | unknown | – | [github.com](https://github.com/run-llama/llama_index/blob/main/CONTRIBUTING.md#how-to-use-ai-when-contributing) |
+| [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) | JS/TS | none | unknown | comment on the issue to get assigned | [github.com](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/CONTRIBUTING.md) |
 | [Mozilla Firefox](https://github.com/mozilla-firefox/firefox) | C/C++ | none | unknown | – | [firefox-source-docs.mozilla.org](https://firefox-source-docs.mozilla.org/contributing/ai-coding.html) |
 | [Next.js](https://github.com/vercel/next.js) | JS/TS | none | unknown | human-written PR description | [raw.githubusercontent.com](https://raw.githubusercontent.com/vercel/next.js/canary/contributing.md) |
-| [Open WebUI](https://github.com/open-webui/open-webui) | Python | PR template checkbox | unknown | – | [github.com](https://github.com/open-webui/open-webui) |
+| [Open WebUI](https://github.com/open-webui/open-webui) | Python | PR template checkbox | unknown | – | [github.com](https://github.com/open-webui/open-webui/blob/main/.github/pull_request_template.md) |
 | [OpenHands](https://github.com/OpenHands/OpenHands) | Python | none | unknown | issue labelled ready-for-dev | [github.com](https://github.com/OpenHands/OpenHands) |
-| [promptfoo](https://github.com/promptfoo/promptfoo) | JS/TS | none | unknown | – | [github.com](https://github.com/promptfoo/promptfoo) |
-| [Pydantic](https://github.com/pydantic/pydantic) | Python | none | unknown | – | [github.com](https://github.com/pydantic/pydantic) |
+| [promptfoo](https://github.com/promptfoo/promptfoo) | JS/TS | none | unknown | – | [github.com](https://github.com/promptfoo/promptfoo/blob/main/AGENTS.md) |
+| [Pydantic](https://github.com/pydantic/pydantic) | Python | none | unknown | – | [github.com](https://github.com/pydantic/pydantic/blob/main/CONTRIBUTING.md#ai-policy) |
 
 ### Encouraged
 
@@ -132,8 +132,8 @@ The project actively welcomes AI-assisted work.
 |---|---|---|---|---|---|
 | [Gemara](https://github.com/ossf/gemara) | Go | PR description | unknown | – | [github.com](https://github.com/ossf/gemara) |
 | [Gitea](https://github.com/go-gitea/gitea) | Go | PR description | unknown | – | [github.com](https://github.com/go-gitea/gitea) |
-| [Instructor](https://github.com/567-labs/instructor) | Python | none | unknown | – | [github.com](https://github.com/567-labs/instructor) |
-| [Ragas](https://github.com/vibrantlabsai/ragas) | Python | none | unknown | – | [github.com](https://github.com/vibrantlabsai/ragas) |
+| [Instructor](https://github.com/567-labs/instructor) | Python | none | unknown | – | [github.com](https://github.com/567-labs/instructor/blob/main/CONTRIBUTING.md) |
+| [Ragas](https://github.com/vibrantlabsai/ragas) | Python | none | unknown | – | [github.com](https://github.com/vibrantlabsai/ragas/blob/main/CONTRIBUTING.md) |
 | [Shaka Player](https://github.com/shaka-project/shaka-player) | JS/TS | PR description | unknown | – | [github.com](https://github.com/shaka-project/shaka-player) |
 
 ### No published policy

@@ -53,7 +53,8 @@
     "build": "node scripts/build-readme.mjs",
     "check-links": "node scripts/check-links.mjs",
     "test": "node scripts/validate.mjs && node scripts/build-readme.mjs --check && node --test",
-    "test:unit": "node --test"
+    "test:unit": "node --test",
+    "root-links": "node scripts/root-links.mjs"
   },
   "devDependencies": {
     "ajv": "^8.17.1"

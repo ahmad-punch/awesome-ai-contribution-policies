@@ -43,9 +43,8 @@
     ],
     "quote": "An \"AI-augmented\" contribution policy applies; PRs need an approved issue.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/Mintplex-Labs/anything-llm",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/Mintplex-Labs/anything-llm/blob/master/CONTRIBUTING.md",
+    "last_verified": "2026-11-11"
   },
   {
     "project": "Apache Airflow",
@@ -58,9 +57,8 @@
     "gates": [],
     "quote": "AI-generated contributions must be disclosed using Generated-by:.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/apache/airflow",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/apache/airflow/blob/main/contributing-docs/05_pull_requests.rst#gen-ai-assisted-contributions",
+    "last_verified": "2026-11-11"
   },
   {
     "project": "browser-use",
@@ -88,9 +86,9 @@
     "pr_creation_policy": "all",
     "quote": "Copilot-generated PR summaries are allowed but must be verified by the author.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/calcom/cal.diy",
-    "last_verified": "2026-10-21",
-    "notes": "calcom/cal.com redirects here; production code went private in April 2026. Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/calcom/cal.diy/blob/main/CONTRIBUTING.md",
+    "last_verified": "2026-11-11",
+    "notes": "calcom/cal.com redirects here; production code went private in April 2026."
   },
   {
     "project": "Claude Agent SDK (Python)",
@@ -216,9 +214,8 @@
     ],
     "quote": "PRs with LLM-generated content must carry the llm-generated label and link an open issue.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/crewAIInc/crewAI",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/crewAIInc/crewAI/blob/main/.github/CONTRIBUTING.md",
+    "last_verified": "2026-11-11"
   },
   {
     "project": "curl",
@@ -279,9 +276,8 @@
     "gates": [],
     "quote": "AI use is OK, but explain your change in your own words.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/langgenius/dify",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md#ai-assisted-contributions",
+    "last_verified": "2026-11-11"
   },
   {
     "project": "Django",
@@ -547,9 +543,8 @@
     ],
     "quote": "A disclaimer is required when a contribution is fully AI-generated.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/deepset-ai/haystack",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/deepset-ai/haystack/blob/main/CONTRIBUTING.md#using-ai-assistants-to-contribute",
+    "last_verified": "2026-11-11"
   },
   {
     "project": "Home Assistant",
@@ -659,9 +654,8 @@
     "gates": [],
     "quote": "CONTRIBUTING encourages using Cursor and similar AI tools.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/567-labs/instructor",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/567-labs/instructor/blob/main/CONTRIBUTING.md",
+    "last_verified": "2026-11-11"
   },
   {
     "project": "Kubeflow",
@@ -808,9 +802,8 @@
     "gates": [],
     "quote": "AGENTS.md sets anti-slop rules for agent-generated contributions.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/BerriAI/litellm",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/BerriAI/litellm/blob/main/AGENTS.md",
+    "last_verified": "2026-11-11"
   },
   {
     "project": "LlamaIndex",
@@ -823,9 +816,8 @@
     "gates": [],
     "quote": "CONTRIBUTING includes \"How to Use AI\" principles; AI help is accepted within them.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/run-llama/llama_index",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/run-llama/llama_index/blob/main/CONTRIBUTING.md#how-to-use-ai-when-contributing",
+    "last_verified": "2026-11-11"
   },
   {
     "project": "LLVM",
@@ -895,9 +887,8 @@
     ],
     "quote": "AI disclosure required; outside PRs are auto-closed unless a maintainer assigned you the issue or it is labelled help wanted.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/modelcontextprotocol/python-sdk",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/modelcontextprotocol/python-sdk/blob/main/CONTRIBUTING.md#ai-assisted-contributions",
+    "last_verified": "2026-11-11"
   },
   {
     "project": "MCP servers",
@@ -934,9 +925,8 @@
     ],
     "quote": "obviously AI-generated issues will be closed",
     "quote_kind": "verbatim",
-    "source_url": "https://github.com/modelcontextprotocol/typescript-sdk",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/modelcontextprotocol/typescript-sdk/blob/main/CONTRIBUTING.md",
+    "last_verified": "2026-11-11"
   },
   {
     "project": "MCP-Nest",
@@ -1147,9 +1137,8 @@
     "gates": [],
     "quote": "The PR template includes an AI-reviewed checkbox.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/open-webui/open-webui",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/open-webui/open-webui/blob/main/.github/pull_request_template.md",
+    "last_verified": "2026-11-11"
   },
   {
     "project": "OpenAI Agents SDK (JS)",
@@ -1249,9 +1238,9 @@
     "pr_creation_policy": "all",
     "quote": "AGENTS.md forbids Claude co-author trailers on commits.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/promptfoo/promptfoo",
-    "last_verified": "2026-10-21",
-    "notes": "Acquired by OpenAI in Mar 2026. Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/promptfoo/promptfoo/blob/main/AGENTS.md",
+    "last_verified": "2026-11-11",
+    "notes": "Acquired by OpenAI in Mar 2026."
   },
   {
     "project": "Pydantic",
@@ -1264,9 +1253,8 @@
     "gates": [],
     "quote": "AI assistance is fine as long as you understand the code you submit.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/pydantic/pydantic",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/pydantic/pydantic/blob/main/CONTRIBUTING.md#ai-policy",
+    "last_verified": "2026-11-11"
   },
   {
     "project": "Pydantic AI",
@@ -1295,9 +1283,8 @@
     "gates": [],
     "quote": "No unsupervised agents; agent involvement is recorded with a Co-authored-by trailer.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/pytest-dev/pytest",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/pytest-dev/pytest/blob/main/CONTRIBUTING.rst#aillm-assisted-contributions-policy",
+    "last_verified": "2026-11-11"
   },
   {
     "project": "QEMU",
@@ -1328,9 +1315,8 @@
     "gates": [],
     "quote": "CONTRIBUTING is written with coding agents in mind.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/vibrantlabsai/ragas",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/vibrantlabsai/ragas/blob/main/CONTRIBUTING.md",
+    "last_verified": "2026-11-11"
   },
   {
     "project": "RAGFlow",
@@ -1599,9 +1585,8 @@
     ],
     "quote": "No pure-agent PRs; disclose AI use and show test evidence.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/vllm-project/vllm",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/vllm-project/vllm/blob/main/AGENTS.md",
+    "last_verified": "2026-11-11"
   },
   {
     "project": "Zig",
