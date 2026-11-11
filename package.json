@@ -34,7 +34,11 @@
     "./schema.json": "./schema/policy.schema.json",
     "./package.json": "./package.json"
   },
+  "bin": {
+    "ai-policy": "bin/ai-policy.js"
+  },
   "files": [
+    "bin/",
     "src/",
     "policies.json",
     "schema/",
