@@ -27,3 +27,23 @@ jobs:
             echo "::error::README.md is stale. Run 'npm run build' and commit the result."
             exit 1
           }
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - run: npm ci
+      - name: Unit and CLI tests
+        run: npm run test:unit
+      - name: CLI reads this checkout's origin remote
+        # This repository is not in its own dataset, so exit code 1 is the expected result.
+        run: node bin/ai-policy.js || test $? -eq 1
+      - name: Package contents
+        run: npm pack --dry-run
