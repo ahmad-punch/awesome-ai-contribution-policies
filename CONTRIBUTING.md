@@ -8,6 +8,12 @@ Corrections and new entries are welcome. The bar is a primary source: a CONTRIBU
 2. Run `npm install` once, then `npm run validate && npm run build`.
 3. Commit `policies.json` and the regenerated `README.md` together. Never edit README.md by hand.
 
+`npm run root-links` lists entries that still point at a repository home page instead of the policy file; replacing one of those links with the real file is a good first contribution.
+
+## Change the CLI or library
+
+Code lives in `src/` (library) and `bin/ai-policy.js` (CLI), with no runtime dependencies. Run `npm test` before opening a PR; it validates the data, checks the README and runs the `node:test` suite in `test/`.
+
 If you would rather not edit JSON, open a [new policy](.github/ISSUE_TEMPLATE/new-policy.yml) or [policy change](.github/ISSUE_TEMPLATE/policy-change.yml) issue.
 
 ## Entry template

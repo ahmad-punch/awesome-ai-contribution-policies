@@ -1,6 +1,6 @@
 {
   "name": "awesome-ai-contribution-policies",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A machine-readable dataset of how open source projects treat AI-assisted and agent-written contributions.",
   "keywords": [
     "ai",

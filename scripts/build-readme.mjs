@@ -5,6 +5,8 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { STANCES } from "../src/stances.js";
+import { formatPolicy } from "../src/format.js";
+import { linksToRepoRoot } from "./root-links.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const README = join(root, "README.md");
@@ -77,7 +79,17 @@ function stanceSections(policies) {
     .join("\n");
 }
 
+function field(policies, repo, key) {
+  return policies.find((p) => p.repo === repo)?.[key];
+}
+
+function demo(policies) {
+  const example = policies.find((p) => p.repo === "kubernetes/kubernetes") ?? policies[0];
+  return `$ ai-policy ${example.repo}\n${formatPolicy(example)}`;
+}
+
 export function renderReadme(policies) {
+  const unrecorded = policies.filter((p) => p.stance !== "no-policy" && linksToRepoRoot(p)).length;
   const latest = policies.map((p) => p.last_verified).sort().at(-1);
   const coAuthorBans = policies.filter((p) => p.co_author_trailer_for_ai === "forbidden").length;
   const blocked = policies.filter((p) => p.pr_creation_policy === "collaborators_only").length;
@@ -92,10 +104,7 @@ A machine-readable dataset of how ${policies.length} open source projects treat 
 ![Node >= 20](https://img.shields.io/badge/node-%3E%3D20-339933.svg)
 
 \`\`\`console
-$ jq -r '.[] | select(.repo == "kubernetes/kubernetes") | .stance, .disclosure_format, .co_author_trailer_for_ai' policies.json
-disclose-required
-One sentence in the PR description
-forbidden
+${demo(policies)}
 \`\`\`
 
 ## Why
@@ -135,14 +144,54 @@ Rules that hold almost everywhere:
 
 Coding agents add attribution by default. Claude Code, for example, appends a \`Co-Authored-By\` trailer; set \`"attribution"\` in \`.claude/settings.json\` to match the target project's format before committing.
 
+## Install
+
+\`\`\`sh
+npm install -g github:ahmad-punch/awesome-ai-contribution-policies   # puts ai-policy on your PATH
+npx github:ahmad-punch/awesome-ai-contribution-policies nestjs/nest  # or run it once without installing
+\`\`\`
+
+Node 20 or later. No runtime dependencies; the dataset ships inside the package, so lookups work offline and match the package version.
+
+## Usage
+
+\`\`\`sh
+ai-policy                   # the repo you are in: its upstream remote, else origin
+ai-policy owner/repo        # any listed repo; host/path or a remote URL also work
+ai-policy --json            # the raw entry, or null when the repo is not listed
+ai-policy --list [--json]   # every project in the dataset
+\`\`\`
+
+With no argument, \`ai-policy\` reads the \`upstream\` remote before \`origin\`, because contributors usually work from a fork. If only one of the two is in the dataset, that one is used. A repo without its own entry falls back to an organisation-wide one (for example \`kubeflow/pipelines\` uses the Kubeflow policy). When nothing matches, it says so and links to [CONTRIBUTING.md](CONTRIBUTING.md) so you can add the project.
+
+| Exit code | Meaning |
+|---:|---|
+| 0 | Policy found, or \`--list\`, \`--help\`, \`--version\` |
+| 1 | The repository is not in the dataset |
+| 2 | Invalid arguments |
+| 3 | No argument given and no repository detected (not a git checkout, no \`upstream\` or \`origin\`, or a local-path remote) |
+
+### Library
+
+\`\`\`js
+import { getPolicy, listPolicies } from "awesome-ai-contribution-policies";
+
+getPolicy("kubernetes/kubernetes")?.co_author_trailer_for_ai; // ${JSON.stringify(field(policies, "kubernetes/kubernetes", "co_author_trailer_for_ai"))}
+getPolicy("git@github.com:nestjs/nest.git")?.stance;          // ${JSON.stringify(field(policies, "nestjs/nest", "stance"))}
+listPolicies().filter((p) => p.stance === "ban").length;      // ${policies.filter((p) => p.stance === "ban").length}
+\`\`\`
+
+\`getPolicy(ref)\` accepts \`owner/repo\`, \`host/path\` for other forges, or a git remote URL, matches case-insensitively and returns \`undefined\` when the repo is not listed. \`listPolicies()\` returns every entry. \`parseRemoteUrl(url)\` and \`detectRemotes({ cwd })\` expose the remote detection the CLI uses. Type declarations are included. The raw files are exported as \`awesome-ai-contribution-policies/policies.json\` and \`awesome-ai-contribution-policies/schema.json\`.
+
 ## Use the data
 
 \`\`\`sh
 git clone https://github.com/ahmad-punch/awesome-ai-contribution-policies
 cd awesome-ai-contribution-policies
 npm install          # installs ajv, the only dev dependency
-npm run validate     # schema, duplicates, sort order
+npm test             # validate, check the README is fresh, run the unit and CLI tests
 npm run build        # regenerate this README
+node bin/ai-policy.js nestjs/nest
 \`\`\`
 
 \`policies.json\` is a plain array. Each entry has \`project\`, \`repo\`, \`ecosystem\`, \`stance\`, \`agents_allowed\`, \`disclosure_format\`, \`co_author_trailer_for_ai\`, \`gates\`, \`quote\`, \`quote_kind\`, \`source_url\` and \`last_verified\`, plus optional \`pr_creation_policy\`, \`sanctions\`, \`policy_date\` and \`notes\`. The full contract is [schema/policy.schema.json](schema/policy.schema.json).
@@ -153,6 +202,8 @@ npm run build        # regenerate this README
 - \`scripts/validate.mjs\` checks it against the JSON Schema (2020-12) and rejects duplicate repos and unsorted entries.
 - \`scripts/build-readme.mjs\` renders this README. CI fails if the committed README is stale.
 - \`scripts/check-links.mjs\` runs weekly in CI and reports dead source links.
+- \`scripts/root-links.mjs\` (\`npm run root-links\`) lists entries whose source is a repository home page rather than the policy file.
+- \`src/\` is the package: \`getPolicy\`, \`listPolicies\` and git remote parsing, read straight from \`policies.json\`. \`bin/ai-policy.js\` is the CLI on top of it. Tests in \`test/\` use \`node:test\` and throwaway git repositories.
 
 Design notes are in [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -164,9 +215,9 @@ Design notes are in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Roadmap
 
-- Record the exact policy file for the entries that currently link to the repository root.
+- Record the exact policy file for the ${unrecorded} entries with a policy that still link to a repository root (\`npm run root-links\`).
 - Add the top 200 GitHub repositories by stars, including those with no policy.
-- Publish a small npm package and a CLI that prints the policy for the current git remote.
+- Add \`ai-policy check\` to lint the current branch's commit trailers against the project's rules, for example flagging an AI \`Co-authored-by\` where it is forbidden.
 
 ## Related
 
@@ -175,7 +226,7 @@ Design notes are in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## License
 
-Code (\`scripts/\`, \`schema/\`, \`.github/\`) is MIT. Data (\`policies.json\` and the tables above) is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Quotes belong to their projects. See [LICENSE](LICENSE).
+Code (\`bin/\`, \`src/\`, \`scripts/\`, \`schema/\`, \`test/\`, \`.github/\`) is MIT. Data (\`policies.json\` and the tables above) is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The npm package ships both, hence the SPDX expression \`MIT AND CC-BY-4.0\`; if you redistribute the data, credit "awesome-ai-contribution-policies by Ahmad Salman Khan". Quotes belong to their projects. See [LICENSE](LICENSE).
 `;
 }
 
