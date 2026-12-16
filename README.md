@@ -33,7 +33,7 @@ Last verified   2026-10-21
 
 Projects disagree sharply about AI-written code. Some ban it, some want an `Assisted-by:` trailer, and some forbid exactly that trailer and want one sentence in the PR body instead. Getting it wrong gets a PR closed or an account blocked. The rules live in CONTRIBUTING files, AGENTS.md files, PR templates, mailing-list votes and blog posts. This repo collects them in one validated JSON file so people and tools can check before they open a PR.
 
-Every entry was last verified on or before 2026-11-11. Policies change fast; always read the linked source before contributing.
+Every entry was last verified on or before 2026-12-16. Policies change fast; always read the linked source before contributing.
 
 ## Summary
 
@@ -41,14 +41,14 @@ Every entry was last verified on or before 2026-11-11. Policies change fast; alw
 |---|---:|---|
 | [Ban](#ban) | 9 | AI-generated contributions are refused, sometimes with narrow exceptions. |
 | [Restricted](#restricted) | 2 | AI may assist, but creating code or running agents is limited or forbidden. |
-| [Disclosure required](#disclosure-required) | 20 | AI help is allowed if you declare it in the format the project asks for. |
-| [Disclosure encouraged](#disclosure-encouraged) | 3 | AI help is allowed; declaring it is appreciated but optional. |
-| [Neutral](#neutral) | 17 | The project addresses AI only through accountability or process rules. |
-| [Encouraged](#encouraged) | 5 | The project actively welcomes AI-assisted work. |
+| [Disclosure required](#disclosure-required) | 21 | AI help is allowed if you declare it in the format the project asks for. |
+| [Disclosure encouraged](#disclosure-encouraged) | 4 | AI help is allowed; declaring it is appreciated but optional. |
+| [Neutral](#neutral) | 18 | The project addresses AI only through accountability or process rules. |
+| [Encouraged](#encouraged) | 2 | The project actively welcomes AI-assisted work. |
 | [No published policy](#no-published-policy) | 45 | No AI rule found in CONTRIBUTING, AGENTS.md or the PR template. Normal review rules apply. |
 | **Total** | **101** | |
 
-3 projects explicitly forbid AI `Co-authored-by` trailers. 8 repos have switched GitHub's pull request creation setting to collaborators only, so outside contributors can only file issues.
+4 projects explicitly forbid AI `Co-authored-by` trailers. 8 repos have switched GitHub's pull request creation setting to collaborators only, so outside contributors can only file issues.
 
 ## Policies by stance
 
@@ -62,7 +62,7 @@ AI-generated contributions are refused, sometimes with narrow exceptions.
 | [Gentoo](https://github.com/gentoo/gentoo) | Distro | n/a (banned) | no | – | [wiki.gentoo.org](https://wiki.gentoo.org/wiki/Project:Council/AI_policy) |
 | [Godot Engine](https://github.com/godotengine/godot) | C/C++ | PR description | no | contributors with 3 or fewer merged PRs need permission for features and refactors | [godotengine.org](https://godotengine.org/article/contribution-policy-2026/) |
 | [NetBSD](https://github.com/NetBSD/src) | C/C++ | n/a (banned) | no | prior written approval from core | [netbsd.org](https://netbsd.org/developers/commit-guidelines.html) |
-| [OpenJDK](https://github.com/openjdk/jdk) | Java | n/a (banned) | no | – | [theregister.com](https://www.theregister.com/a/5281851) |
+| [OpenJDK](https://github.com/openjdk/jdk) | Java | n/a (banned); PR checkbox affirms compliance | no | – | [openjdk.org](https://openjdk.org/legal/ai) |
 | QEMU (`gitlab.com/qemu-project/qemu`) | C/C++ | n/a (banned) | no | – | [qemu.org](https://www.qemu.org/docs/master/devel/code-provenance.html) |
 | [SDL](https://github.com/libsdl-org/SDL) | C/C++ | n/a (banned) | no | – | [discourse.libsdl.org](https://discourse.libsdl.org/t/sdl-policy-added-to-the-pr-template-and-an-agents-md-refusing-ai-contributions/67256) |
 | SQLite (`sqlite.org/src`) | C/C++ | n/a (banned) | no | – | [sqlite.org](https://sqlite.org/src/doc/trunk/AGENTS.md) |
@@ -88,8 +88,8 @@ AI help is allowed if you declare it in the format the project asks for.
 | [crewAI](https://github.com/crewAIInc/crewAI) | Python | llm-generated label on the PR | unknown | linked open issue | [github.com](https://github.com/crewAIInc/crewAI/blob/main/.github/CONTRIBUTING.md) |
 | [Django](https://github.com/django/django) | Python | PR description: tool, version and usage | unknown | – | [docs.djangoproject.com](https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/submitting-patches/) |
 | [Ghostty](https://github.com/ghostty-org/ghostty) | Zig | PR description: tool and extent | supervised | – | [raw.githubusercontent.com](https://raw.githubusercontent.com/ghostty-org/ghostty/main/AI_POLICY.md) |
+| [Gitea](https://github.com/go-gitea/gitea) | Go | Disclose clearly; agents add Assisted-by: trailer to commits and PR description | unknown | – | [github.com](https://github.com/go-gitea/gitea/blob/main/CONTRIBUTING.md) |
 | [Haystack](https://github.com/deepset-ai/haystack) | Python | Disclaimer in PR if fully AI-generated | unknown | one open PR until the first is approved | [github.com](https://github.com/deepset-ai/haystack/blob/main/CONTRIBUTING.md#using-ai-assistants-to-contribute) |
-| [Hugging Face Transformers](https://github.com/huggingface/transformers) | Python | PR description | unknown | wait for maintainer approval | [github.com](https://github.com/huggingface/transformers) |
 | [Kubeflow](https://github.com/kubeflow) | Multi | Assisted-by footer | supervised | – | [kubeflow.org](https://www.kubeflow.org/docs/about/ai_policy/) |
 | [Kubernetes](https://github.com/kubernetes/kubernetes) | Go | One sentence in the PR description | unknown | no large AI-generated PRs | [kubernetes.dev](https://www.kubernetes.dev/docs/guide/pull-requests/#ai-guidance) |
 | [Linux kernel](https://github.com/torvalds/linux) | C/C++ | Assisted-by: LLM [TOOL] commit trailer | supervised | – | [docs.kernel.org](https://docs.kernel.org/process/coding-assistants.html) |
@@ -101,6 +101,7 @@ AI help is allowed if you declare it in the format the project asks for.
 | [PostHog](https://github.com/PostHog/posthog) | Python | "Agent context" section of the PR template | supervised | – | [raw.githubusercontent.com](https://raw.githubusercontent.com/PostHog/posthog/master/AI_POLICY.md) |
 | [posthog-js](https://github.com/PostHog/posthog-js) | JS/TS | PR template: agent and model | supervised | – | [github.com](https://github.com/PostHog/posthog-js/blob/main/AI_POLICY.md) |
 | [pytest](https://github.com/pytest-dev/pytest) | Python | Co-authored-by trailer | supervised | – | [github.com](https://github.com/pytest-dev/pytest/blob/main/CONTRIBUTING.rst#aillm-assisted-contributions-policy) |
+| [Shaka Player](https://github.com/shaka-project/shaka-player) | JS/TS | Attribution in commit message via Co-Authored-By trailer | supervised | – | [github.com](https://github.com/shaka-project/shaka-player/blob/main/CONTRIBUTING.md) |
 | [Storybook](https://github.com/storybookjs/storybook) | JS/TS | PR description: name the AI tool | supervised | – | [storybook.js.org](https://storybook.js.org/docs/10.4/contribute.md) |
 | [vLLM](https://github.com/vllm-project/vllm) | Python | PR description plus test evidence | supervised | – | [github.com](https://github.com/vllm-project/vllm/blob/main/AGENTS.md) |
 
@@ -113,6 +114,7 @@ AI help is allowed; declaring it is appreciated but optional.
 | [CPython](https://github.com/python/cpython) | Python | PR description (appreciated, not required) | unknown | – | [devguide.python.org](https://devguide.python.org/getting-started/ai-tools/) |
 | Debian (`salsa.debian.org/debian`) | Distro | Encouraged, format unspecified | unknown | – | [debian.org](https://www.debian.org/vote/2026/vote_002) |
 | Fedora (`forge.fedoraproject.org/council/docs`) | Distro | Assisted-by: <tool> trailer for significant AI involvement | unknown | – | [forge.fedoraproject.org](https://forge.fedoraproject.org/council/docs/commit/823e93b640dea2205d6df2bc51586552a52898d7) |
+| [Gemara](https://github.com/gemaraproj/gemara) | Go | PR template checkbox: content created with AI assistance | unknown | – | [github.com](https://github.com/gemaraproj/gemara/blob/main/.github/pull_request_template.md) |
 
 ### Neutral
 
@@ -124,7 +126,8 @@ The project addresses AI only through accountability or process rules.
 | [cal.diy (Cal.com)](https://github.com/calcom/cal.diy) | JS/TS | none | unknown | – | [github.com](https://github.com/calcom/cal.diy/blob/main/CONTRIBUTING.md) |
 | [curl](https://github.com/curl/curl) | C/C++ | none | unknown | – | [curl.se](https://curl.se/docs/bugbounty.html) |
 | [Dify](https://github.com/langgenius/dify) | Python | none | unknown | – | [github.com](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md#ai-assisted-contributions) |
-| [Documenso](https://github.com/documenso/documenso) | JS/TS | none | unknown | – | [github.com](https://github.com/documenso/documenso) |
+| [Documenso](https://github.com/documenso/documenso) | JS/TS | none | unknown | external PRs paused; trusted contributors only | [github.com](https://github.com/documenso/documenso/blob/main/CONTRIBUTING.md) |
+| [Hugging Face Transformers](https://github.com/huggingface/transformers) | Python | none | unknown | issue triaged or contributions-welcome, or standalone PR with evidence | [github.com](https://github.com/huggingface/transformers/blob/main/CONTRIBUTING.md) |
 | [LangChain](https://github.com/langchain-ai/langchain) | Python | none | unknown | assigned to a maintainer-approved issue | [docs.langchain.com](https://docs.langchain.com/oss/python/contributing/overview) |
 | [LangGraph](https://github.com/langchain-ai/langgraph) | Python | none | unknown | assigned to a maintainer-approved issue | [docs.langchain.com](https://docs.langchain.com/oss/python/contributing/overview) |
 | [Linux Foundation](https://github.com/linuxfoundation) | Foundation | none | unknown | – | [linuxfoundation.org](https://www.linuxfoundation.org/legal/generative-ai) |
@@ -134,7 +137,7 @@ The project addresses AI only through accountability or process rules.
 | [Mozilla Firefox](https://github.com/mozilla-firefox/firefox) | C/C++ | none | unknown | – | [firefox-source-docs.mozilla.org](https://firefox-source-docs.mozilla.org/contributing/ai-coding.html) |
 | [Next.js](https://github.com/vercel/next.js) | JS/TS | none | unknown | human-written PR description | [raw.githubusercontent.com](https://raw.githubusercontent.com/vercel/next.js/canary/contributing.md) |
 | [Open WebUI](https://github.com/open-webui/open-webui) | Python | PR template checkbox | unknown | – | [github.com](https://github.com/open-webui/open-webui/blob/main/.github/pull_request_template.md) |
-| [OpenHands](https://github.com/OpenHands/OpenHands) | Python | none | unknown | issue labelled ready-for-dev | [github.com](https://github.com/OpenHands/OpenHands) |
+| [OpenHands](https://github.com/OpenHands/OpenHands) | Python | PR template: HUMAN note by contributor, AGENT section by agents | supervised | linked issue labelled ready-for-dev; human-written HUMAN note in PR description | [github.com](https://github.com/OpenHands/OpenHands/blob/main/.github/pull_request_template.md) |
 | [promptfoo](https://github.com/promptfoo/promptfoo) | JS/TS | none | unknown | – | [github.com](https://github.com/promptfoo/promptfoo/blob/main/AGENTS.md) |
 | [Pydantic](https://github.com/pydantic/pydantic) | Python | none | unknown | – | [github.com](https://github.com/pydantic/pydantic/blob/main/CONTRIBUTING.md#ai-policy) |
 
@@ -144,11 +147,8 @@ The project actively welcomes AI-assisted work.
 
 | Project | Ecosystem | Disclosure format | Agents allowed | Gates | Source |
 |---|---|---|---|---|---|
-| [Gemara](https://github.com/ossf/gemara) | Go | PR description | unknown | – | [github.com](https://github.com/ossf/gemara) |
-| [Gitea](https://github.com/go-gitea/gitea) | Go | PR description | unknown | – | [github.com](https://github.com/go-gitea/gitea) |
 | [Instructor](https://github.com/567-labs/instructor) | Python | none | unknown | – | [github.com](https://github.com/567-labs/instructor/blob/main/CONTRIBUTING.md) |
 | [Ragas](https://github.com/vibrantlabsai/ragas) | Python | none | unknown | – | [github.com](https://github.com/vibrantlabsai/ragas/blob/main/CONTRIBUTING.md) |
-| [Shaka Player](https://github.com/shaka-project/shaka-player) | JS/TS | PR description | unknown | – | [github.com](https://github.com/shaka-project/shaka-player) |
 
 ### No published policy
 
@@ -295,7 +295,7 @@ Design notes are in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Roadmap
 
-- Record the exact policy file for the 6 entries with a policy that still link to a repository root (`npm run root-links`).
+- Record the exact policy file for the 0 entries with a policy that still link to a repository root (`npm run root-links`).
 - Add the top 200 GitHub repositories by stars, including those with no policy.
 - Add `ai-policy check` to lint the current branch's commit trailers against the project's rules, for example flagging an AI `Co-authored-by` where it is forbidden.
 

@@ -304,16 +304,18 @@
     "agents_allowed": "unknown",
     "disclosure_format": "none",
     "co_author_trailer_for_ai": "unspecified",
-    "gates": [],
+    "gates": [
+      "external PRs paused; trusted contributors only"
+    ],
     "pr_creation_policy": "all",
     "sanctions": [
-      "PR closed"
+      "blocked from the repository"
     ],
-    "quote": "You must understand any AI-generated code you submit, or the PR is closed.",
+    "quote": "Contributors who submit AI-generated code without proper review will be blocked from the repository. External PRs are also paused.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/documenso/documenso",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/documenso/documenso/blob/main/CONTRIBUTING.md",
+    "last_verified": "2026-12-16",
+    "notes": "Block threat is in the OpenCode section of CONTRIBUTING. Separately, the top of CONTRIBUTING says external PRs are no longer accepted and will usually be closed. No AI disclosure rule found."
   },
   {
     "project": "Drizzle ORM",
@@ -437,18 +439,18 @@
   },
   {
     "project": "Gemara",
-    "repo": "ossf/gemara",
+    "repo": "gemaraproj/gemara",
     "ecosystem": "go",
-    "stance": "encouraged",
+    "stance": "disclose-encouraged",
     "agents_allowed": "unknown",
-    "disclosure_format": "PR description",
+    "disclosure_format": "PR template checkbox: content created with AI assistance",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [],
-    "quote": "AI-assisted contributions are welcome when disclosed.",
+    "quote": "PR template asks contributors to tick a box if content was AI-assisted, and to confirm they can answer questions without AI.",
     "quote_kind": "summary",
-    "source_url": "https://github.com/ossf/gemara",
-    "last_verified": "2026-10-21",
-    "notes": "May now live at gemaraproj/gemara; verify the canonical repo. Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "source_url": "https://github.com/gemaraproj/gemara/blob/main/.github/pull_request_template.md",
+    "last_verified": "2026-12-16",
+    "notes": "Repo moved from ossf/gemara to gemaraproj/gemara (GitHub redirects). Template links the Linux Foundation generative AI policy. No text says the checkbox is mandatory. CONTRIBUTING has no AI section."
   },
   {
     "project": "Gentoo",
@@ -487,16 +489,19 @@
     "project": "Gitea",
     "repo": "go-gitea/gitea",
     "ecosystem": "go",
-    "stance": "encouraged",
+    "stance": "disclose-required",
     "agents_allowed": "unknown",
-    "disclosure_format": "PR description",
-    "co_author_trailer_for_ai": "unspecified",
+    "disclosure_format": "Disclose clearly; agents add Assisted-by: trailer to commits and PR description",
+    "co_author_trailer_for_ai": "forbidden",
     "gates": [],
-    "quote": "AI-assisted contributions are welcome when disclosed.",
-    "quote_kind": "summary",
-    "source_url": "https://github.com/go-gitea/gitea",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "sanctions": [
+      "PR or issue closed"
+    ],
+    "quote": "Contributions made with the assistance of AI tools are welcome, but contributors must use them responsibly and disclose that use clearly.",
+    "quote_kind": "verbatim",
+    "source_url": "https://github.com/go-gitea/gitea/blob/main/CONTRIBUTING.md",
+    "last_verified": "2026-12-16",
+    "notes": "AGENTS.md (agent instructions) says add an Assisted-by: AGENT_NAME:MODEL_VERSION trailer, never Co-Authored-By or Signed-off-by. CONTRIBUTING does not say where humans disclose; PR template has no AI field. Whether autonomous agents may open PRs is not stated."
   },
   {
     "project": "Go",
@@ -583,18 +588,22 @@
     "project": "Hugging Face Transformers",
     "repo": "huggingface/transformers",
     "ecosystem": "python",
-    "stance": "disclose-required",
+    "stance": "neutral",
     "agents_allowed": "unknown",
-    "disclosure_format": "PR description",
+    "disclosure_format": "none",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [
-      "wait for maintainer approval"
+      "issue triaged or contributions-welcome, or standalone PR with evidence"
     ],
-    "quote": "Disclose AI use and wait for maintainer approval before opening the PR.",
-    "quote_kind": "summary",
-    "source_url": "https://github.com/huggingface/transformers",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "sanctions": [
+      "PR closed",
+      "account blocked"
+    ],
+    "quote": "How you write your code is up to you, but you're responsible for everything you submit",
+    "quote_kind": "verbatim",
+    "source_url": "https://github.com/huggingface/transformers/blob/main/CONTRIBUTING.md",
+    "last_verified": "2026-12-16",
+    "notes": "No AI disclosure requirement found in CONTRIBUTING, AGENTS.md, PR/issue templates or docs. Rules target agent-found bugs and spam PRs; spam or low-quality PRs get blocked. Whether agents may open PRs is not stated."
   },
   {
     "project": "Infisical",
@@ -1162,17 +1171,18 @@
     "repo": "OpenHands/OpenHands",
     "ecosystem": "python",
     "stance": "neutral",
-    "agents_allowed": "unknown",
-    "disclosure_format": "none",
+    "agents_allowed": "supervised",
+    "disclosure_format": "PR template: HUMAN note by contributor, AGENT section by agents",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [
-      "issue labelled ready-for-dev"
+      "linked issue labelled ready-for-dev",
+      "human-written HUMAN note in PR description"
     ],
-    "quote": "The PR template has a HUMAN section the contributor must write; work starts only from ready-for-dev issues.",
-    "quote_kind": "summary",
-    "source_url": "https://github.com/OpenHands/OpenHands",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "quote": "Required. The linked issue must carry the `ready-for-dev` label, which means it has clear acceptance criteria",
+    "quote_kind": "verbatim",
+    "source_url": "https://github.com/OpenHands/OpenHands/blob/main/.github/pull_request_template.md",
+    "last_verified": "2026-12-16",
+    "notes": "ready-for-dev confirmed in the template and enforced by .github/scripts/check_pr_description.py. AGENTS.md forbids agents editing the HUMAN section. 'Supervised' is our reading of that. No sanctions stated."
   },
   {
     "project": "OpenJDK",
@@ -1180,15 +1190,19 @@
     "ecosystem": "java",
     "stance": "ban",
     "agents_allowed": "no",
-    "disclosure_format": "n/a (banned)",
+    "disclosure_format": "n/a (banned); PR checkbox affirms compliance",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [],
-    "quote": "Interim policy bars material produced partly or fully by LLMs in code, docs, PRs and emails; editing 10 of 100 generated lines is still non-compliant.",
-    "quote_kind": "summary",
-    "source_url": "https://www.theregister.com/a/5281851",
-    "policy_date": "2026-04",
-    "last_verified": "2026-10-21",
-    "notes": "Interim policy; source is press coverage."
+    "sanctions": [
+      "reviewer asks contributor to remove content",
+      "escalated to Project Lead"
+    ],
+    "quote": "Contributions in the OpenJDK Community must not include content generated, in part or in full, by large language models, diffusion models, or similar deep-learning systems.",
+    "quote_kind": "verbatim",
+    "source_url": "https://openjdk.org/legal/ai",
+    "policy_date": "2026-04-09",
+    "last_verified": "2026-12-16",
+    "notes": "Interim policy approved by the OpenJDK Governing Board. Private use for comprehension, debugging and review is allowed. Press coverage: theregister.com/a/5281851."
   },
   {
     "project": "PostHog",
@@ -1397,16 +1411,16 @@
     "project": "Shaka Player",
     "repo": "shaka-project/shaka-player",
     "ecosystem": "javascript-typescript",
-    "stance": "encouraged",
-    "agents_allowed": "unknown",
-    "disclosure_format": "PR description",
-    "co_author_trailer_for_ai": "unspecified",
+    "stance": "disclose-required",
+    "agents_allowed": "supervised",
+    "disclosure_format": "Attribution in commit message via Co-Authored-By trailer",
+    "co_author_trailer_for_ai": "required",
     "gates": [],
-    "quote": "AI-assisted contributions are welcome when disclosed.",
-    "quote_kind": "summary",
-    "source_url": "https://github.com/shaka-project/shaka-player",
-    "last_verified": "2026-10-21",
-    "notes": "Policy text lives in the repo (CONTRIBUTING, AGENTS.md or PR template); exact file not yet recorded."
+    "quote": "Any commit that involved AI assistance must include attribution in the commit message.",
+    "quote_kind": "verbatim",
+    "source_url": "https://github.com/shaka-project/shaka-player/blob/main/CONTRIBUTING.md",
+    "last_verified": "2026-12-16",
+    "notes": "Format in AGENT-ATTRIBUTION.md: Co-Authored-By: <Tool Name> (<Model>) <email>, commit authored by the human. 'Supervised' is our reading of the human-responsibility wording. No sanctions stated."
   },
   {
     "project": "SQLite",
