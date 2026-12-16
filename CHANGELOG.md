@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Corrected seven entries after re-reading their sources: Gitea, Shaka Player, Gemara, Documenso, OpenHands, Hugging Face Transformers and OpenJDK. Their `source_url` now points at the exact file and `last_verified` is 2026-12-16.
+- Gemara is now keyed as `gemaraproj/gemara` (moved from `ossf/gemara`).
+- OpenJDK now cites the primary policy page on openjdk.org instead of press coverage.
+- The link check reports 401, 403 and 429 responses as "blocked, could not verify" warnings and no longer fails on them. 404, 410, DNS errors and other failures still fail the run.
+
 ## 0.2.0 - 2026-11-11
 
 - Publishable npm package: `getPolicy()` and `listPolicies()` as plain ESM with type declarations, no runtime dependencies, Node 20 or later.
