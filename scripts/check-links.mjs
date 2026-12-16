@@ -12,6 +12,17 @@ function option(name, fallback) {
   return arg ? Number(arg.split("=")[1]) : fallback;
 }
 
+const BLOCKED_STATUSES = [401, 403, 429];
+
+/**
+ * Classifies a probe result as "ok", "blocked" (the server refused our request, so the link could
+ * not be verified; reported but not a failure) or "dead" (gone, unreachable or erroring; fails the run).
+ */
+export function classify({ ok, status }) {
+  if (ok) return "ok";
+  return BLOCKED_STATUSES.includes(status) ? "blocked" : "dead";
+}
+
 async function probe(url, timeoutMs) {
   const headers = { "user-agent": "awesome-ai-contribution-policies link checker" };
   for (const method of ["HEAD", "GET"]) {
@@ -48,13 +59,15 @@ async function main() {
     url: p.source_url,
     ...(await probe(p.source_url, timeoutMs)),
   }));
-  const dead = results.filter((r) => !r.ok);
-  console.log(`Checked ${results.length} source links, ${dead.length} failed.`);
+  const dead = results.filter((r) => classify(r) === "dead");
+  const blocked = results.filter((r) => classify(r) === "blocked");
+  console.log(`Checked ${results.length} source links, ${dead.length} failed, ${blocked.length} blocked.`);
   for (const r of dead) console.log(`  - ${r.repo}: ${r.status} ${r.url}`);
+  for (const r of blocked) console.log(`  warning: blocked, could not verify: ${r.repo}: ${r.status} ${r.url}`);
   if (dead.length) {
     console.log("Update source_url (and last_verified) for each failure, or open a policy-change issue.");
     process.exit(1);
   }
 }
 
-main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();
