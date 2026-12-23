@@ -11,7 +11,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/anthropics/anthropic-sdk-python",
-    "last_verified": "2026-10-21",
+    "last_verified": "2026-12-23",
     "notes": "Generated code (Stainless)."
   },
   {
@@ -27,7 +27,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/anthropics/anthropic-sdk-typescript",
-    "last_verified": "2026-10-21",
+    "last_verified": "2026-12-23",
     "notes": "Generated code (Stainless); issues are the practical channel."
   },
   {
@@ -41,10 +41,15 @@
     "gates": [
       "approved issue"
     ],
-    "quote": "An \"AI-augmented\" contribution policy applies; PRs need an approved issue.",
-    "quote_kind": "summary",
+    "quote": "We are not anti-AI. We are anti-low-effort. If it looks like you prompted an agent, accepted the output without scrutiny, and opened a PR",
+    "quote_kind": "verbatim",
     "source_url": "https://github.com/Mintplex-Labs/anything-llm/blob/master/CONTRIBUTING.md",
-    "last_verified": "2026-11-11"
+    "last_verified": "2026-12-23",
+    "sanctions": [
+      "PR closed: LLM tests that do not test the change",
+      "PR closed: agent signatures in commit history"
+    ],
+    "notes": "CONTRIBUTING.md 'AI Use in Contributions' (present since 2026-06-17) closes PRs showing Claude Code or similar agent signatures in commit history. PRs without a linked issue are not merged. Earlier entry omitted these rules."
   },
   {
     "project": "Apache Airflow",
@@ -52,13 +57,18 @@
     "ecosystem": "python",
     "stance": "disclose-required",
     "agents_allowed": "unknown",
-    "disclosure_format": "Generated-by: disclosure",
-    "co_author_trailer_for_ai": "unspecified",
+    "disclosure_format": "PR template Gen-AI checkbox plus Generated-by: [Tool Name] line",
+    "co_author_trailer_for_ai": "forbidden",
     "gates": [],
-    "quote": "AI-generated contributions must be disclosed using Generated-by:.",
-    "quote_kind": "summary",
+    "quote": "State in your PR description that you have used Gen-AI tools to assist in creating the PR.",
+    "quote_kind": "verbatim",
     "source_url": "https://github.com/apache/airflow/blob/main/contributing-docs/05_pull_requests.rst#gen-ai-assisted-contributions",
-    "last_verified": "2026-11-11"
+    "last_verified": "2026-12-23",
+    "sanctions": [
+      "PR closed (or all open PRs)",
+      "repeat disregard escalated: PMC/ASF/GitHub blocking"
+    ],
+    "notes": "AGENTS.md tells agents: 'Never list an agent as a commit co-author', and to keep the Gen-AI disclosure. Escalation per COMMUNITY_ESCALATION.md. Earlier entry missed the co-author rule and sanctions."
   },
   {
     "project": "browser-use",
@@ -72,7 +82,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/browser-use/browser-use",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "cal.diy (Cal.com)",
@@ -87,7 +97,7 @@
     "quote": "Copilot-generated PR summaries are allowed but must be verified by the author.",
     "quote_kind": "summary",
     "source_url": "https://github.com/calcom/cal.diy/blob/main/CONTRIBUTING.md",
-    "last_verified": "2026-11-11",
+    "last_verified": "2026-12-23",
     "notes": "calcom/cal.com redirects here; production code went private in April 2026."
   },
   {
@@ -102,7 +112,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/anthropics/claude-agent-sdk-python",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Claude Agent SDK (TypeScript)",
@@ -117,7 +127,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/anthropics/claude-agent-sdk-typescript",
-    "last_verified": "2026-10-21",
+    "last_verified": "2026-12-23",
     "notes": "Very few human merges; issues are the practical channel."
   },
   {
@@ -135,7 +145,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/anthropics/claude-code",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Cloudflare Agents",
@@ -152,7 +162,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/cloudflare/agents",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Coder",
@@ -168,7 +178,7 @@
     "quote": "AI-primary PRs must come from a human account and include evidence the change works.",
     "quote_kind": "summary",
     "source_url": "https://coder.com/docs/about/contributing/AI_CONTRIBUTING",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "CPython",
@@ -178,14 +188,19 @@
     "agents_allowed": "unknown",
     "disclosure_format": "PR description (appreciated, not required)",
     "co_author_trailer_for_ai": "unspecified",
-    "gates": [],
+    "gates": [
+      "issues labelled easy reserved for work done without AI"
+    ],
     "sanctions": [
-      "repeat offenders blocked"
+      "repeat offenders blocked",
+      "AI-assisted PRs on easy issues closed",
+      "AI-guidelines-not-met label: issue or PR closed"
     ],
     "quote": "Disclosure is appreciated but not required; the submitter is responsible, keeps changes minimal and focused, and must never alter tests just to make them pass.",
     "quote_kind": "summary",
     "source_url": "https://devguide.python.org/getting-started/ai-tools/",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23",
+    "notes": "Since 2026-12-10 (devguide #1994) 'easy' issues are for contributors working without AI assistance; maintainers close AI-assisted PRs on them. Labels: AI-needs-explanation (stays open), AI-guidelines-not-met (closed). AGENTS.md in repo points agents to this policy."
   },
   {
     "project": "Crawl4AI",
@@ -199,7 +214,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/unclecode/crawl4ai",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "crewAI",
@@ -210,30 +225,35 @@
     "disclosure_format": "llm-generated label on the PR",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [
-      "linked open issue"
+      "first-time contributors must link an open issue"
     ],
-    "quote": "PRs with LLM-generated content must carry the llm-generated label and link an open issue.",
-    "quote_kind": "summary",
+    "quote": "If your PR or issue was authored by an AI agent, coding assistant, or LLM (e.g., Claude Code, Cursor, Copilot, Devin, OpenHands), the `llm-generated` label is required.",
+    "quote_kind": "verbatim",
     "source_url": "https://github.com/crewAIInc/crewAI/blob/main/.github/CONTRIBUTING.md",
-    "last_verified": "2026-11-11"
+    "last_verified": "2026-12-23",
+    "sanctions": [
+      "unlabeled AI-generated contributions may be closed without review"
+    ],
+    "notes": "Applies to code, docs and issues. Per PR template, first-time contributor PRs without a linked open issue are closed automatically and labelled needs-issue. Earlier gate text was broader than the source."
   },
   {
     "project": "curl",
     "repo": "curl/curl",
     "ecosystem": "c-cpp",
-    "stance": "neutral",
+    "stance": "disclose-required",
     "agents_allowed": "unknown",
-    "disclosure_format": "none",
+    "disclosure_format": "Reports: reveal AI use (required). Pull requests: no disclosure rule stated",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [],
     "sanctions": [
-      "bug bounty ended over AI slop reports"
+      "immediate ban for made-up fake reports"
     ],
-    "quote": "No ban on AI-assisted code, but write in your own human voice; the bug bounty ended in Jan 2026 after a flood of AI slop reports.",
-    "quote_kind": "summary",
-    "source_url": "https://curl.se/docs/bugbounty.html",
-    "policy_date": "2026-01",
-    "last_verified": "2026-10-21"
+    "quote": "We can accept code written with the help of AI into the project, but the code must still follow coding standards, be written clearly, be documented, feature test cases and adhere to all the normal requirements we have.",
+    "quote_kind": "verbatim",
+    "source_url": "https://github.com/curl/curl/blob/master/docs/CONTRIBUTE.md#on-ai-use-in-curl",
+    "policy_date": "2025-05",
+    "last_verified": "2026-12-23",
+    "notes": "'On AI use in curl' (CONTRIBUTE.md, since 2025-05): AI-found issues must be disclosed in the report; do not paste AI-generated reports. bugbounty.html now redirects to the vulnerability disclosure page; no bug bounty since Jan 2026 (docs/BUG-BOUNTY.md), which does not name AI as the reason."
   },
   {
     "project": "Debian",
@@ -248,7 +268,7 @@
     "quote_kind": "summary",
     "source_url": "https://www.debian.org/vote/2026/vote_002",
     "policy_date": "2026-08",
-    "last_verified": "2026-10-21",
+    "last_verified": "2026-12-23",
     "notes": "Project-wide General Resolution."
   },
   {
@@ -263,7 +283,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/confident-ai/deepeval",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Dify",
@@ -273,11 +293,18 @@
     "agents_allowed": "unknown",
     "disclosure_format": "none",
     "co_author_trailer_for_ai": "unspecified",
-    "gates": [],
-    "quote": "AI use is OK, but explain your change in your own words.",
-    "quote_kind": "summary",
+    "gates": [
+      "max 3 open PRs without write access (incl. drafts)"
+    ],
+    "quote": "AI tools are welcome, but you are responsible for understanding and verifying every change you submit.",
+    "quote_kind": "verbatim",
     "source_url": "https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md#ai-assisted-contributions",
-    "last_verified": "2026-11-11"
+    "last_verified": "2026-12-23",
+    "sanctions": [
+      "low-quality submissions may be closed",
+      "repeat submitters may be blocked"
+    ],
+    "notes": "CONTRIBUTING.md 'AI-assisted contributions'. The 3-open-PR limit appeared between 2026-10-29 and 2026-11-23. Describe problem, solution and test results in your own words."
   },
   {
     "project": "Django",
@@ -294,7 +321,7 @@
     "quote": "Disclose the tool, its version and how it was used; invented APIs mean rejection; no Copilot-generated reviews.",
     "quote_kind": "summary",
     "source_url": "https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/submitting-patches/",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Documenso",
@@ -326,13 +353,15 @@
     "disclosure_format": "none",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [
-      "signed commits"
+      "signed commits",
+      "PRs limited to collaborators (repo setting)"
     ],
-    "pr_creation_policy": "all",
+    "pr_creation_policy": "collaborators_only",
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/drizzle-team/drizzle-orm",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23",
+    "notes": "GitHub pull_request_creation_policy is now collaborators-only (entry had 'all'). No AI text in CONTRIBUTING.md."
   },
   {
     "project": "E2B",
@@ -346,21 +375,26 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/e2b-dev/E2B",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "FastAPI",
     "repo": "fastapi/fastapi",
     "ecosystem": "python",
-    "stance": "no-policy",
+    "stance": "neutral",
     "agents_allowed": "unknown",
     "disclosure_format": "none",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [],
-    "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
-    "quote_kind": "summary",
-    "source_url": "https://github.com/fastapi/fastapi",
-    "last_verified": "2026-10-21"
+    "quote": "If we see PRs that seem AI generated or automated in similar ways, we'll flag them and close them.",
+    "quote_kind": "verbatim",
+    "source_url": "https://tiangolo.com/open-source/contributing/",
+    "last_verified": "2026-12-23",
+    "sanctions": [
+      "AI-generated or automated PRs flagged and closed",
+      "accounts spamming automated PRs or comments blocked"
+    ],
+    "notes": "Guidelines are on tiangolo.com, linked from FastAPI's docs contributing page, section 'Automated Code and AI'. AI tools encouraged but PRs need meaningful human effort. Earlier entry said no policy; the repo has no CONTRIBUTING file."
   },
   {
     "project": "FastMCP (TypeScript)",
@@ -375,22 +409,23 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/punkpeye/fastmcp",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Fedora",
     "repo": "forge.fedoraproject.org/council/docs",
     "ecosystem": "linux-distribution",
-    "stance": "disclose-encouraged",
+    "stance": "disclose-required",
     "agents_allowed": "unknown",
-    "disclosure_format": "Assisted-by: <tool> trailer for significant AI involvement",
+    "disclosure_format": "Assisted-by: trailer recommended; MUST disclose if significant content is tool-produced",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [],
-    "quote": "Contributors take full responsibility; an Assisted-by: <tool> trailer is used for significant AI involvement.",
-    "quote_kind": "summary",
+    "quote": "You *MUST* disclose the use of AI tools when the significant part of the contribution is taken from a tool without changes.",
+    "quote_kind": "verbatim",
     "source_url": "https://forge.fedoraproject.org/council/docs/commit/823e93b640dea2205d6df2bc51586552a52898d7",
-    "last_verified": "2026-10-21",
-    "notes": "Project-wide policy."
+    "last_verified": "2026-12-23",
+    "notes": "Project-wide policy v1.0 (2025-10-24; 2026-01-15 edit only added version/date). SHOULD disclose other uses. Rendered docs blocked by Anubis; checked the .adoc via forge API at main. Earlier entry said disclosure only encouraged.",
+    "policy_date": "2025-10-24"
   },
   {
     "project": "Firecrawl",
@@ -404,7 +439,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/firecrawl/firecrawl",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Formbricks",
@@ -421,7 +456,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/formbricks/formbricks",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "GCC",
@@ -435,7 +470,7 @@
     "quote": "Declines legally significant LLM-derived contributions; legally insignificant ones are accepted if marked Assisted-by:. An LLM may not commit.",
     "quote_kind": "summary",
     "source_url": "https://gcc.gnu.org/ai-policy.html",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Gemara",
@@ -465,7 +500,7 @@
     "quote_kind": "verbatim",
     "source_url": "https://wiki.gentoo.org/wiki/Project:Council/AI_policy",
     "policy_date": "2024-04-14",
-    "last_verified": "2026-10-21",
+    "last_verified": "2026-12-23",
     "notes": "Council vote. Repo is the GitHub mirror; policy covers all Gentoo projects."
   },
   {
@@ -474,16 +509,19 @@
     "ecosystem": "zig",
     "stance": "disclose-required",
     "agents_allowed": "supervised",
-    "disclosure_format": "PR description: tool and extent",
+    "disclosure_format": "State the tool and extent of AI use (all AI usage, any form)",
     "co_author_trailer_for_ai": "unspecified",
-    "gates": [],
+    "gates": [
+      "vouch required for first-time contributors; unvouched PRs auto-closed"
+    ],
     "sanctions": [
       "public denouncement list shared with other projects"
     ],
     "quote": "Disclose the tool and the extent of its use; the human must fully understand all submitted code.",
     "quote_kind": "summary",
     "source_url": "https://raw.githubusercontent.com/ghostty-org/ghostty/main/AI_POLICY.md",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23",
+    "notes": "CONTRIBUTING.md vouch system (present by 2026-04-19): open a Vouch Request discussion, maintainer replies !vouch. AI_POLICY.md: no AI-generated media; maintainers exempt. Earlier entry omitted the vouch gate."
   },
   {
     "project": "Gitea",
@@ -515,25 +553,29 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://go.dev/doc/contribute",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Godot Engine",
     "repo": "godotengine/godot",
     "ecosystem": "c-cpp",
-    "stance": "ban",
+    "stance": "restricted",
     "agents_allowed": "no",
-    "disclosure_format": "PR description",
+    "disclosure_format": "PR description: say which parts were not fully authored by you",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [
       "contributors with 3 or fewer merged PRs need permission for features and refactors"
     ],
-    "quote": "No agents or vibe coding; AI limited to menial tasks and must be disclosed in the PR; no AI-written text in human communication.",
-    "quote_kind": "summary",
-    "source_url": "https://godotengine.org/article/contribution-policy-2026/",
+    "quote": "AI should not be used to author code.",
+    "quote_kind": "verbatim",
+    "source_url": "https://contributing.godotengine.org/en/latest/development/contribution_rules.html#ai-assisted-contributions",
     "policy_date": "2026",
-    "last_verified": "2026-10-21",
-    "notes": "Bans substantial AI code. Wording was still being amended."
+    "last_verified": "2026-12-23",
+    "notes": "Corrected 2026-12-23 from ban to restricted: AI code completion is allowed, but AI must not author substantial code, user-facing media or human-to-human text, and agents must not submit PRs. Rules now published on the contributing docs site (no longer 'being amended'). New contributor = 3 or fewer merged PRs. AI must not author substantial code, text or media. CONTRIBUTING.md: agents that submit anyway must prefix the title with a robot emoji and disclose.",
+    "sanctions": [
+      "repeated low-effort contributions: limits or bans",
+      "autonomous agent use: auto-ban (per 2026-06-30 announcement)"
+    ]
   },
   {
     "project": "Haystack",
@@ -544,12 +586,13 @@
     "disclosure_format": "Disclaimer in PR if fully AI-generated",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [
-      "one open PR until the first is approved"
+      "community contributors: one open PR at a time"
     ],
     "quote": "A disclaimer is required when a contribution is fully AI-generated.",
     "quote_kind": "summary",
     "source_url": "https://github.com/deepset-ai/haystack/blob/main/CONTRIBUTING.md#using-ai-assistants-to-contribute",
-    "last_verified": "2026-11-11"
+    "last_verified": "2026-12-23",
+    "notes": "CONTRIBUTING.md (rule since 2026-09-29): wait until your open PR is merged or closed. AI assistants and agents may be used; a disclaimer is needed if fully AI-generated. Earlier gate wording ('until the first is approved') is not in the current text."
   },
   {
     "project": "Home Assistant",
@@ -564,13 +607,18 @@
     "quote_kind": "summary",
     "source_url": "https://developers.home-assistant.io/blog/2026/07/20/ai-policy/",
     "policy_date": "2026-07-20",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23",
+    "sanctions": [
+      "autonomously created PRs and issues closed",
+      "repeat violators may be blocked from OHF projects"
+    ],
+    "notes": "Org-wide AI_POLICY.md in repo root (updated 2026-10-16). AI context quoted in comments must be in a quote block and disclosed. Do not use AI to answer maintainer questions. Earlier entry omitted sanctions."
   },
   {
     "project": "Hono",
     "repo": "honojs/hono",
     "ecosystem": "javascript-typescript",
-    "stance": "no-policy",
+    "stance": "neutral",
     "agents_allowed": "unknown",
     "disclosure_format": "none",
     "co_author_trailer_for_ai": "unspecified",
@@ -578,11 +626,15 @@
       "PRs limited to collaborators; file issues instead"
     ],
     "pr_creation_policy": "collaborators_only",
-    "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
-    "quote_kind": "summary",
-    "source_url": "https://github.com/honojs/hono/commit/d4542eeb11efb9f1d1450bfb4ba54eb8b0e8e19f",
-    "last_verified": "2026-10-21",
-    "notes": "Collaborators-only since 2026-10-05; link a fix branch in an issue and maintainers may lift it with authorship kept."
+    "quote": "You may use AI to contribute, but it must never waste a maintainer's time or make their work unpleasant.",
+    "quote_kind": "verbatim",
+    "source_url": "https://github.com/honojs/hono/blob/main/docs/CONTRIBUTING.md",
+    "last_verified": "2026-12-23",
+    "notes": "'AI Usage Policy' in docs/CONTRIBUTING.md, already present in the 2026-10-05 commit; earlier entry said no policy. Sanctions apply whether or not AI was used. PRs limited to maintainers since 2026-10-05; the fork-branch linking note was dropped 2026-10-30.",
+    "sanctions": [
+      "issue closed without notice",
+      "account blocked"
+    ]
   },
   {
     "project": "Hugging Face Transformers",
@@ -618,7 +670,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/Infisical/infisical",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Inngest JS SDK",
@@ -633,24 +685,29 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/inngest/inngest-js",
-    "last_verified": "2026-10-21",
+    "last_verified": "2026-12-23",
     "notes": "Maintainers re-implement external fixes rather than merging fork PRs."
   },
   {
     "project": "Inspect AI",
     "repo": "UKGovernmentBEIS/inspect_ai",
     "ecosystem": "python",
-    "stance": "no-policy",
-    "agents_allowed": "unknown",
-    "disclosure_format": "none",
+    "stance": "disclose-required",
+    "agents_allowed": "yes",
+    "disclosure_format": "PR description: disclose agent involvement; '### Agent review' section",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [
-      "issue labelled accepted"
+      "linked issue labelled accepted (qualified contributors exempt)"
     ],
-    "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
-    "quote_kind": "summary",
-    "source_url": "https://github.com/UKGovernmentBEIS/inspect_ai",
-    "last_verified": "2026-10-21"
+    "quote": "disclose agent involvement in the PR description",
+    "quote_kind": "verbatim",
+    "source_url": "https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/AGENTS.md",
+    "last_verified": "2026-12-23",
+    "sanctions": [
+      "PRs without accepted issue closed automatically",
+      "PRs on deferred or maintainer-only issues closed"
+    ],
+    "notes": "AGENTS.md 'Contribution policy' is mandatory for AI agents (last edited 2026-12-17). Agents must identify themselves when commenting on others' work and must not file audit-style issues. Human-only PRs may omit Agent review. Earlier entry said no policy."
   },
   {
     "project": "Instructor",
@@ -664,7 +721,7 @@
     "quote": "CONTRIBUTING encourages using Cursor and similar AI tools.",
     "quote_kind": "summary",
     "source_url": "https://github.com/567-labs/instructor/blob/main/CONTRIBUTING.md",
-    "last_verified": "2026-11-11"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Kubeflow",
@@ -672,14 +729,14 @@
     "ecosystem": "multi",
     "stance": "disclose-required",
     "agents_allowed": "supervised",
-    "disclosure_format": "Assisted-by footer",
+    "disclosure_format": "PR description note or Assisted-by:/Co-authored-by: footer, if substantially AI-generated",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [],
-    "quote": "AI assistance is accepted with an Assisted-by footer on the contribution.",
-    "quote_kind": "summary",
+    "quote": "If a contribution is substantially generated or refactored by AI (e.g., Claude, Codex, Cursor), include a note in the PR description or use a footer in the commit message",
+    "quote_kind": "verbatim",
     "source_url": "https://www.kubeflow.org/docs/about/ai_policy/",
-    "last_verified": "2026-10-21",
-    "notes": "Organisation-wide policy."
+    "last_verified": "2026-12-23",
+    "notes": "Organisation-wide policy; page last modified 2026-03-25. Footer may be Assisted-by: [Agent Name] or Co-authored-by: [Agent Name]. Earlier entry listed only Assisted-by."
   },
   {
     "project": "Kubernetes",
@@ -693,13 +750,14 @@
       "no large AI-generated PRs"
     ],
     "sanctions": [
-      "PR closed"
+      "PR closed",
+      "repeated violations: loss of access to Kubernetes GitHub orgs"
     ],
     "quote": "This PR was written in part with the assistance of generative AI",
     "quote_kind": "verbatim",
-    "source_url": "https://www.kubernetes.dev/docs/guide/pull-requests/#ai-guidance",
-    "last_verified": "2026-10-21",
-    "notes": "The quoted sentence is the accepted disclosure. Assisted-by/co-developed trailers are forbidden, as are AI commit messages. Review replies must be written without AI or the PR is closed."
+    "source_url": "https://www.kubernetes.dev/docs/guide/contributing/#ai-guidance",
+    "last_verified": "2026-12-23",
+    "notes": "AI Guidance moved to the Contributing page. Since 2026-12-14 repeated violations may cost access to the GitHub orgs. Assisted-by/co-developed trailers are forbidden, as are AI commit messages. Review replies must not rely solely on AI or the PR is closed."
   },
   {
     "project": "LangChain",
@@ -710,16 +768,18 @@
     "disclosure_format": "none",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [
-      "assigned to a maintainer-approved issue"
+      "larger changes: maintainer-approved issue assigned to you (small fixes exempt)"
     ],
     "sanctions": [
-      "PRs without prior approval closed",
-      "mass contributions treated as denial of service"
+      "larger PRs opened before approval may be closed automatically",
+      "unvalidated AI-scan issues closed; author may be blocked",
+      "mass automated contributions treated as denial of service"
     ],
-    "quote": "PRs must link a maintainer-approved issue you are assigned to; AI is fine when you verify every change.",
-    "quote_kind": "summary",
+    "quote": "You may use AI assistants to help draft or revise contributions when you verify every change",
+    "quote_kind": "verbatim",
     "source_url": "https://docs.langchain.com/oss/python/contributing/overview",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23",
+    "notes": "Shared LangChain/LangGraph contributing page. Typos and small fixes may be PR'd directly; larger changes need an approved, assigned issue. PR template must be filled in. Earlier gate applied to all PRs."
   },
   {
     "project": "LangChain.js",
@@ -734,7 +794,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/langchain-ai/langchainjs",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Langfuse",
@@ -748,7 +808,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/langfuse/langfuse",
-    "last_verified": "2026-10-21",
+    "last_verified": "2026-12-23",
     "notes": "Acquired by ClickHouse in Jan 2026."
   },
   {
@@ -760,15 +820,18 @@
     "disclosure_format": "none",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [
-      "assigned to a maintainer-approved issue"
+      "larger changes: maintainer-approved issue assigned to you (small fixes exempt)"
     ],
     "sanctions": [
-      "PRs without prior approval closed"
+      "larger PRs opened before approval may be closed automatically",
+      "unvalidated AI-scan issues closed; author may be blocked",
+      "mass automated contributions treated as denial of service"
     ],
-    "quote": "Same rules as LangChain: PRs without prior approval are closed; you must be assigned to an approved issue.",
-    "quote_kind": "summary",
+    "quote": "You may use AI assistants to help draft or revise contributions when you verify every change",
+    "quote_kind": "verbatim",
     "source_url": "https://docs.langchain.com/oss/python/contributing/overview",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23",
+    "notes": "Same shared LangChain/LangGraph contributing page as langchain-ai/langchain. Typos and small fixes may be PR'd directly; larger changes need an approved, assigned issue."
   },
   {
     "project": "Linux Foundation",
@@ -782,7 +845,7 @@
     "quote": "AI-generated content can be contributed, provided the contributor confirms they have the rights to submit it.",
     "quote_kind": "summary",
     "source_url": "https://www.linuxfoundation.org/legal/generative-ai",
-    "last_verified": "2026-10-21",
+    "last_verified": "2026-12-23",
     "notes": "Umbrella legal guidance; member projects may be stricter."
   },
   {
@@ -791,14 +854,14 @@
     "ecosystem": "c-cpp",
     "stance": "disclose-required",
     "agents_allowed": "supervised",
-    "disclosure_format": "Assisted-by: LLM [TOOL] commit trailer",
+    "disclosure_format": "Cover letter and changelog: name tools and prompts used (Assisted-by tag dropped)",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [],
-    "quote": "Use an Assisted-by: trailer naming the tool; an AI must never add a Signed-off-by tag.",
-    "quote_kind": "summary",
-    "source_url": "https://docs.kernel.org/process/coding-assistants.html",
-    "last_verified": "2026-10-21",
-    "notes": "drivers/staging rejects LLM-generated patches outright (Greg Kroah-Hartman, Aug 2026: https://phoronix.com/news/Linux-Staging-Reject-LLMs)."
+    "quote": "when making a contribution, be transparent about the origin of content in cover letters and changelogs.",
+    "quote_kind": "verbatim",
+    "source_url": "https://docs.kernel.org/process/generated-content.html",
+    "last_verified": "2026-12-23",
+    "notes": "Assisted-by tag removed from coding-assistants.rst on 2026-10-14. That page still says AI agents MUST NOT add Signed-off-by. drivers/staging rejects LLM patches (Greg Kroah-Hartman, Aug 2026, phoronix.com/news/Linux-Staging-Reject-LLMs; not re-checked)."
   },
   {
     "project": "LiteLLM",
@@ -807,26 +870,28 @@
     "stance": "neutral",
     "agents_allowed": "unknown",
     "disclosure_format": "none",
-    "co_author_trailer_for_ai": "unspecified",
+    "co_author_trailer_for_ai": "forbidden",
     "gates": [],
-    "quote": "AGENTS.md sets anti-slop rules for agent-generated contributions.",
-    "quote_kind": "summary",
+    "quote": "Do not add `Co-Authored-By: Claude` or any Claude attribution to commit messages.",
+    "quote_kind": "verbatim",
     "source_url": "https://github.com/BerriAI/litellm/blob/main/AGENTS.md",
-    "last_verified": "2026-11-11"
+    "last_verified": "2026-12-23",
+    "notes": "Rule is in root AGENTS.md (present since at least 2026-09-24), which .github/CONTRIBUTING.md tells AI coding agents to follow. It also bans 'Generated with Claude Code' in PR text. No contributor disclosure rule found."
   },
   {
     "project": "LlamaIndex",
     "repo": "run-llama/llama_index",
     "ecosystem": "python",
-    "stance": "neutral",
-    "agents_allowed": "unknown",
-    "disclosure_format": "none",
+    "stance": "disclose-encouraged",
+    "agents_allowed": "supervised",
+    "disclosure_format": "Highlight where AI was used and how verified; no fixed format",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [],
-    "quote": "CONTRIBUTING includes \"How to Use AI\" principles; AI help is accepted within them.",
-    "quote_kind": "summary",
+    "quote": "highlight when and where you used AI to generate code",
+    "quote_kind": "verbatim",
     "source_url": "https://github.com/run-llama/llama_index/blob/main/CONTRIBUTING.md#how-to-use-ai-when-contributing",
-    "last_verified": "2026-11-11"
+    "last_verified": "2026-12-23",
+    "notes": "Correction, source unchanged since 2026-04-06: CONTRIBUTING lists Transparency, Accountability (\"we require human oversight for every contribution\") and Quality principles. Phrased as a request, not a hard rule."
   },
   {
     "project": "LLVM",
@@ -834,16 +899,17 @@
     "ecosystem": "c-cpp",
     "stance": "disclose-required",
     "agents_allowed": "supervised",
-    "disclosure_format": "Assisted-by: commit trailer",
+    "disclosure_format": "PR description, commit message (e.g. Assisted-by: trailer) or next to AI text",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [
-      "no AI on good first issues"
+      "no AI on good first issues",
+      "PR descriptions must be human-written"
     ],
-    "quote": "Using AI tools to fix issues labelled as 'good first issues' is forbidden.",
+    "quote": "Using AI tools to fix issues labelled as “good first issues” is forbidden.",
     "quote_kind": "verbatim",
     "source_url": "https://llvm.org/docs/AIToolPolicy.html",
-    "last_verified": "2026-10-21",
-    "notes": "Human in the loop required; no unsupervised agents."
+    "last_verified": "2026-12-23",
+    "notes": "Human in the loop required; no unsupervised agents. Textual-communication rules revised 2026-12-04: PR descriptions must be human-written; other AI text must be labelled."
   },
   {
     "project": "Mastra",
@@ -860,7 +926,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/mastra-ai/mastra",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "MCP Inspector",
@@ -877,7 +943,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/modelcontextprotocol/inspector",
-    "last_verified": "2026-10-21",
+    "last_verified": "2026-12-23",
     "notes": "Maintainers run an AI-driven workflow on accepted issues."
   },
   {
@@ -885,19 +951,22 @@
     "repo": "modelcontextprotocol/python-sdk",
     "ecosystem": "python",
     "stance": "disclose-required",
-    "agents_allowed": "unknown",
-    "disclosure_format": "PR description",
+    "agents_allowed": "supervised",
+    "disclosure_format": "One line in the PR description, issue or comment",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [
       "assigned by a maintainer or issue labelled help wanted"
     ],
     "sanctions": [
-      "PR auto-closed"
+      "PR auto-closed",
+      "undisclosed AI contributions closed",
+      "repeat cases blocked from the MCP org"
     ],
     "quote": "AI disclosure required; outside PRs are auto-closed unless a maintainer assigned you the issue or it is labelled help wanted.",
     "quote_kind": "summary",
     "source_url": "https://github.com/modelcontextprotocol/python-sdk/blob/main/CONTRIBUTING.md#ai-assisted-contributions",
-    "last_verified": "2026-11-11"
+    "last_verified": "2026-12-23",
+    "notes": "Asks owners of agents filing PRs autonomously to turn them off for this repo. Org-wide AI_POLICY.md also applies."
   },
   {
     "project": "MCP servers",
@@ -914,7 +983,7 @@
     "quote": "We accept issues, not pull requests",
     "quote_kind": "verbatim",
     "source_url": "https://github.com/modelcontextprotocol/servers/blob/main/CONTRIBUTING.md",
-    "last_verified": "2026-10-21",
+    "last_verified": "2026-12-23",
     "notes": "Maintainers run an AI-driven workflow on accepted issues."
   },
   {
@@ -935,7 +1004,7 @@
     "quote": "obviously AI-generated issues will be closed",
     "quote_kind": "verbatim",
     "source_url": "https://github.com/modelcontextprotocol/typescript-sdk/blob/main/CONTRIBUTING.md",
-    "last_verified": "2026-11-11"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "MCP-Nest",
@@ -950,7 +1019,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/rekog-labs/MCP-Nest",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Mesa",
@@ -958,13 +1027,14 @@
     "ecosystem": "c-cpp",
     "stance": "disclose-required",
     "agents_allowed": "supervised",
-    "disclosure_format": "Assisted-by: TOOL (MODEL) or Generated-by: trailer",
+    "disclosure_format": "Assisted-by: LLM or Generated-by: LLM trailer; do not name the model",
     "co_author_trailer_for_ai": "forbidden",
     "gates": [],
-    "quote": "No autonomous tools; no AI-written commit messages or comments. Mark AI help with Assisted-by: TOOL (MODEL) or Generated-by:, never Co-authored-by.",
+    "quote": "No autonomous tools; no AI-written commit messages or comments. Disclose with Assisted-by: LLM or Generated-by: LLM; never Co-authored-by or the model.",
     "quote_kind": "summary",
     "source_url": "https://docs.mesa3d.org/submittingpatches.html",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23",
+    "notes": "Changed 2026-10-22 ('prohibit advertising the model'): trailer text is now LLM, not TOOL (MODEL). Disclosure waived for trivial or mechanical changes."
   },
   {
     "project": "MLflow",
@@ -973,14 +1043,15 @@
     "stance": "no-policy",
     "agents_allowed": "unknown",
     "disclosure_format": "none",
-    "co_author_trailer_for_ai": "unspecified",
+    "co_author_trailer_for_ai": "required",
     "gates": [
-      "issue labelled ready"
+      "community PRs only for assigned feature requests labelled ready"
     ],
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/mlflow/mlflow",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23",
+    "notes": "CONTRIBUTING (2026-12-11, 2026-12-19): bug fixes are made by the MLflow team; community PRs only for ready+enhancement issues assigned to you. AGENTS.md tells Claude Code to add a Co-Authored-By trailer. No contributor AI rules."
   },
   {
     "project": "Model Context Protocol (spec)",
@@ -990,12 +1061,15 @@
     "agents_allowed": "supervised",
     "disclosure_format": "PR description (free text, with extent)",
     "co_author_trailer_for_ai": "unspecified",
-    "gates": [],
+    "gates": [
+      "only modelcontextprotocol org members may open pull requests"
+    ],
     "quote": "This PR was written primarily by Claude Code.",
     "quote_kind": "verbatim",
     "source_url": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/AI_POLICY.md",
-    "last_verified": "2026-10-21",
-    "notes": "The quote is the policy's own example disclosure. Trivial typo fixes are exempt."
+    "last_verified": "2026-12-23",
+    "notes": "The quote is the policy's own example disclosure. Trivial typo fixes are exempt. CONTRIBUTING (changed 2026-12-22) says only org members may open PRs; AI_POLICY.md unchanged since 2026-06-22.",
+    "pr_creation_policy": "collaborators_only"
   },
   {
     "project": "Mozilla Firefox",
@@ -1009,7 +1083,7 @@
     "quote": "You are accountable for all changes regardless of tools, must be able to explain every change, and should not farm Good First bugs with AI.",
     "quote_kind": "summary",
     "source_url": "https://firefox-source-docs.mozilla.org/contributing/ai-coding.html",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "NestJS",
@@ -1024,7 +1098,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/nestjs/nest",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "NestJS GraphQL",
@@ -1039,7 +1113,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/nestjs/graphql",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "NestJS Swagger",
@@ -1054,7 +1128,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/nestjs/swagger",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "NetBSD",
@@ -1070,7 +1144,7 @@
     "quote": "Code generated by LLMs, Copilot or ChatGPT is presumed to be tainted and cannot be committed without prior written approval from core.",
     "quote_kind": "summary",
     "source_url": "https://netbsd.org/developers/commit-guidelines.html",
-    "last_verified": "2026-10-21",
+    "last_verified": "2026-12-23",
     "notes": "Repo is the GitHub mirror."
   },
   {
@@ -1080,31 +1154,40 @@
     "stance": "neutral",
     "agents_allowed": "unknown",
     "disclosure_format": "none",
-    "co_author_trailer_for_ai": "unspecified",
+    "co_author_trailer_for_ai": "forbidden",
     "gates": [
       "human-written PR description"
     ],
     "pr_creation_policy": "all",
-    "quote": "The only AI-related rule found is that the PR description must be written by a human.",
-    "quote_kind": "summary",
-    "source_url": "https://raw.githubusercontent.com/vercel/next.js/canary/contributing.md",
-    "last_verified": "2026-10-21"
+    "quote": "pull request descriptions from external contributors must be written by a human",
+    "quote_kind": "verbatim",
+    "source_url": "https://github.com/vercel/next.js/blob/canary/.github/pull_request_template.md",
+    "last_verified": "2026-12-23",
+    "notes": "Template also says AI use is encouraged. AGENTS.md tells agents not to add Claude Code or co-author footers. contributing.md has no AI rule."
   },
   {
     "project": "Node.js",
     "repo": "nodejs/node",
     "ecosystem": "javascript-typescript",
     "stance": "disclose-required",
-    "agents_allowed": "unknown",
-    "disclosure_format": "Assisted-By trailer (proposed)",
-    "co_author_trailer_for_ai": "unspecified",
-    "gates": [],
-    "quote": "OpenJS AI policy approved Apr 2026 after a 19k-line agent-written PR prompted a ban petition; the outright-ban PR closed unmerged; Assisted-By and DCO rules proposed.",
-    "quote_kind": "summary",
-    "source_url": "https://hackmd.io/@openjs-nodejs/r1K17WfjZg",
-    "policy_date": "2026-04",
-    "last_verified": "2026-10-21",
-    "notes": "In flux; TSC outcome not in public minutes."
+    "agents_allowed": "supervised",
+    "disclosure_format": "Disclose AI use and your own verification (PR description; avoid brand names in commits)",
+    "co_author_trailer_for_ai": "forbidden",
+    "gates": [
+      "no AI on good first issues",
+      "new contributors should avoid AI agents",
+      "no automated PRs without prior approval"
+    ],
+    "quote": "when the contribution is generated with AI, the contributor should disclose the use of such tools",
+    "quote_kind": "verbatim",
+    "source_url": "https://github.com/nodejs/node/blob/main/doc/contributing/ai-guidelines.md",
+    "policy_date": "2026-08",
+    "last_verified": "2026-12-23",
+    "notes": "Replaces the earlier proposal. AGENTS.md (2026-12-02 dropped Assisted-by requirement) bars agents from Signed-off-by or Co-authored-by in their own name.",
+    "sanctions": [
+      "PR closed without review",
+      "repeat offenders blocked"
+    ]
   },
   {
     "project": "Novu",
@@ -1114,12 +1197,14 @@
     "agents_allowed": "unknown",
     "disclosure_format": "none",
     "co_author_trailer_for_ai": "unspecified",
-    "gates": [],
-    "pr_creation_policy": "all",
+    "gates": [
+      "PRs limited to collaborators (repo setting)"
+    ],
+    "pr_creation_policy": "collaborators_only",
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/novuhq/novu",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Ollama",
@@ -1133,7 +1218,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/ollama/ollama",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Open WebUI",
@@ -1147,7 +1232,7 @@
     "quote": "The PR template includes an AI-reviewed checkbox.",
     "quote_kind": "summary",
     "source_url": "https://github.com/open-webui/open-webui/blob/main/.github/pull_request_template.md",
-    "last_verified": "2026-11-11"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "OpenAI Agents SDK (JS)",
@@ -1164,7 +1249,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/openai/openai-agents-js",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "OpenHands",
@@ -1222,7 +1307,7 @@
     "quote": "Fill in the Agent context section of the PR template; untested PRs and AI-generated issues are closed; two closures and you are blocked.",
     "quote_kind": "summary",
     "source_url": "https://raw.githubusercontent.com/PostHog/posthog/master/AI_POLICY.md",
-    "last_verified": "2026-10-21",
+    "last_verified": "2026-12-23",
     "notes": "0 of 270 recent merges came from forks."
   },
   {
@@ -1238,7 +1323,7 @@
     "quote": "AI_POLICY.md requires disclosure, including the agent and model used, in the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/PostHog/posthog-js/blob/main/AI_POLICY.md",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "promptfoo",
@@ -1253,22 +1338,29 @@
     "quote": "AGENTS.md forbids Claude co-author trailers on commits.",
     "quote_kind": "summary",
     "source_url": "https://github.com/promptfoo/promptfoo/blob/main/AGENTS.md",
-    "last_verified": "2026-11-11",
+    "last_verified": "2026-12-23",
     "notes": "Acquired by OpenAI in Mar 2026."
   },
   {
     "project": "Pydantic",
     "repo": "pydantic/pydantic",
     "ecosystem": "python",
-    "stance": "neutral",
+    "stance": "no-policy",
     "agents_allowed": "unknown",
     "disclosure_format": "none",
     "co_author_trailer_for_ai": "unspecified",
-    "gates": [],
-    "quote": "AI assistance is fine as long as you understand the code you submit.",
-    "quote_kind": "summary",
-    "source_url": "https://github.com/pydantic/pydantic/blob/main/CONTRIBUTING.md#ai-policy",
-    "last_verified": "2026-11-11"
+    "gates": [
+      "external PRs not accepted except trivial fixes"
+    ],
+    "quote": "Pydantic does *not* accept contributions from external developers, apart from trivial fixes",
+    "quote_kind": "verbatim",
+    "source_url": "https://github.com/pydantic/pydantic/blob/main/CONTRIBUTING.md",
+    "last_verified": "2026-12-23",
+    "sanctions": [
+      "PR closed",
+      "permanent org ban"
+    ],
+    "notes": "CONTRIBUTING.md on main (changed 2026-11-24) no longer has the AI policy section; it now rejects external contributions. The published stable docs page still shows the old AI policy."
   },
   {
     "project": "Pydantic AI",
@@ -1277,14 +1369,15 @@
     "stance": "no-policy",
     "agents_allowed": "unknown",
     "disclosure_format": "none",
-    "co_author_trailer_for_ai": "unspecified",
+    "co_author_trailer_for_ai": "forbidden",
     "gates": [
       "assignment to the issue"
     ],
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/pydantic/pydantic-ai",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23",
+    "notes": "AGENTS.md: never add Claude as co-author. No contributor AI policy."
   },
   {
     "project": "pytest",
@@ -1292,31 +1385,42 @@
     "ecosystem": "python",
     "stance": "disclose-required",
     "agents_allowed": "supervised",
-    "disclosure_format": "Co-authored-by trailer",
+    "disclosure_format": "Co-authored-by or Assisted-by: trailer naming tool and model",
     "co_author_trailer_for_ai": "required",
     "gates": [],
-    "quote": "No unsupervised agents; agent involvement is recorded with a Co-authored-by trailer.",
-    "quote_kind": "summary",
+    "quote": "Purely agentic contributions are not accepted.",
+    "quote_kind": "verbatim",
     "source_url": "https://github.com/pytest-dev/pytest/blob/main/CONTRIBUTING.rst#aillm-assisted-contributions-policy",
-    "last_verified": "2026-11-11"
+    "last_verified": "2026-12-23",
+    "policy_date": "2026-11",
+    "sanctions": [
+      "agent-only PRs closed",
+      "bans for unattended agent output"
+    ],
+    "notes": "Commit 2026-11-26 changed crediting from optional to expected (Co-authored-by or Assisted-by). PR template checkbox asks for Co-authored-by."
   },
   {
     "project": "QEMU",
     "repo": "gitlab.com/qemu-project/qemu",
     "ecosystem": "c-cpp",
-    "stance": "ban",
+    "stance": "restricted",
     "agents_allowed": "no",
-    "disclosure_format": "n/a (banned)",
-    "co_author_trailer_for_ai": "unspecified",
-    "gates": [],
-    "sanctions": [
-      "contribution declined"
+    "disclosure_format": "AI-used-for: trailer before Signed-off-by",
+    "co_author_trailer_for_ai": "discouraged",
+    "gates": [
+      "commit messages, issues and review replies must be human-written",
+      "no large LLM-written functional changes",
+      "small AI bugfixes (<10 lines) need disclosure"
     ],
-    "quote": "Maintainers DECLINE any contributions which are believed to include or derive from AI generated content.",
-    "quote_kind": "summary",
-    "source_url": "https://www.qemu.org/docs/master/devel/code-provenance.html",
-    "last_verified": "2026-10-21",
-    "notes": "A May 2026 patch proposing a relaxation was still unmerged as of Aug 2026."
+    "sanctions": [
+      "repeat violations may count as Code of Conduct violation"
+    ],
+    "quote": "Large, heavily LLM-assisted contributions where LLMs write large parts of functional code are currently not allowed.",
+    "quote_kind": "verbatim",
+    "source_url": "https://www.qemu.org/docs/master/devel/llm-usage.html",
+    "last_verified": "2026-12-23",
+    "notes": "Blanket ban relaxed 2026-12-04 (commit 'relax policy on AI-generated contributions'). Page says QEMU does not use Assisted-by, Co-authored-by or Generated-by trailers for AI.",
+    "policy_date": "2026-12-04"
   },
   {
     "project": "Ragas",
@@ -1330,7 +1434,7 @@
     "quote": "CONTRIBUTING is written with coding agents in mind.",
     "quote_kind": "summary",
     "source_url": "https://github.com/vibrantlabsai/ragas/blob/main/CONTRIBUTING.md",
-    "last_verified": "2026-11-11"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "RAGFlow",
@@ -1344,23 +1448,32 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/infiniflow/ragflow",
-    "last_verified": "2026-10-21",
+    "last_verified": "2026-12-23",
     "notes": "AGENTS.md asks agents to keep the original author when taking over a PR."
   },
   {
     "project": "React Email",
     "repo": "resend/react-email",
     "ecosystem": "javascript-typescript",
-    "stance": "no-policy",
-    "agents_allowed": "unknown",
+    "stance": "neutral",
+    "agents_allowed": "supervised",
     "disclosure_format": "none",
     "co_author_trailer_for_ai": "unspecified",
-    "gates": [],
+    "gates": [
+      "issue or agreed RFC first for external PRs",
+      "no mass-submitted low-quality PRs"
+    ],
     "pr_creation_policy": "all",
-    "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
-    "quote_kind": "summary",
-    "source_url": "https://github.com/resend/react-email",
-    "last_verified": "2026-10-21"
+    "quote": "You're welcome to use AI tools to explore the codebase, draft changes, and write tests.",
+    "quote_kind": "verbatim",
+    "source_url": "https://github.com/resend/react-email/blob/canary/CONTRIBUTING.md#ai-assisted-contributions",
+    "last_verified": "2026-12-23",
+    "sanctions": [
+      "spam PRs closed",
+      "account blocked"
+    ],
+    "policy_date": "2026-11-13",
+    "notes": "New section added 2026-11-13. AGENTS.md: the person must understand and review everything submitted. No disclosure rule found."
   },
   {
     "project": "Ruby",
@@ -1374,7 +1487,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/ruby/ruby",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Rust",
@@ -1383,7 +1496,7 @@
     "stance": "restricted",
     "agents_allowed": "no",
     "disclosure_format": "PR description",
-    "co_author_trailer_for_ai": "unspecified",
+    "co_author_trailer_for_ai": "forbidden",
     "gates": [
       "LLM-created code must be pre-arranged, non-critical and tested"
     ],
@@ -1391,7 +1504,8 @@
     "quote_kind": "summary",
     "source_url": "https://blog.rust-lang.org/inside-rust/2026/08/05/rust-langrust-is-adopting-an-llm-policy/",
     "policy_date": "2026-08-05",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23",
+    "notes": "AGENTS.md (updated 2026-12-06) tells agents not to add Co-Authored-By trailers; the user must write the disclosure. Full policy: forge.rust-lang.org/policies/llm-usage.html."
   },
   {
     "project": "SDL",
@@ -1405,7 +1519,7 @@
     "quote": "PR template and AGENTS.md: do not open a pull request if an AI agent wrote or helped write the code.",
     "quote_kind": "summary",
     "source_url": "https://discourse.libsdl.org/t/sdl-policy-added-to-the-pr-template-and-an-agents-md-refusing-ai-contributions/67256",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Shaka Player",
@@ -1426,16 +1540,19 @@
     "project": "SQLite",
     "repo": "sqlite.org/src",
     "ecosystem": "c-cpp",
-    "stance": "ban",
-    "agents_allowed": "no",
-    "disclosure_format": "n/a (banned)",
+    "stance": "neutral",
+    "agents_allowed": "yes",
+    "disclosure_format": "none (stating AI use is not required)",
     "co_author_trailer_for_ai": "unspecified",
-    "gates": [],
-    "quote": "SQLite does not accept agentic code",
+    "gates": [
+      "agents: max 1 bug report per 24h without approval",
+      "bug reports need a reproducible test case"
+    ],
+    "quote": "There is no need to say whether the post is AI-assisted, fully AI-generated, or written by a human.",
     "quote_kind": "verbatim",
     "source_url": "https://sqlite.org/src/doc/trunk/AGENTS.md",
-    "last_verified": "2026-10-21",
-    "notes": "Agent-found bug reports are accepted if they include a reproducible test case."
+    "last_verified": "2026-12-23",
+    "notes": "Reversal: AGENTS.md no longer says 'SQLite does not accept agentic code' (replaced 2026-11-11; 'Posting rules for agents' added same day, per GitHub mirror). Patches must have clear public-domain provenance; agents must not commit unless asked."
   },
   {
     "project": "Stagehand",
@@ -1450,7 +1567,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/browserbase/stagehand",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Storybook",
@@ -1468,7 +1585,7 @@
     "quote": "AI as a personal assistant is welcome but the tool must be disclosed; PRs made entirely by an agent are auto-closed.",
     "quote_kind": "summary",
     "source_url": "https://storybook.js.org/docs/10.4/contribute.md",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Supabase",
@@ -1485,7 +1602,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/supabase/supabase",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Supabase Edge Runtime",
@@ -1500,7 +1617,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/supabase/edge-runtime",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "supabase-js",
@@ -1515,7 +1632,7 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/supabase/supabase-js",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "Trigger.dev",
@@ -1535,22 +1652,23 @@
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/triggerdotdev/trigger.dev/blob/main/CONTRIBUTING.md",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23"
   },
   {
     "project": "tRPC",
     "repo": "trpc/trpc",
     "ecosystem": "javascript-typescript",
-    "stance": "no-policy",
+    "stance": "disclose-encouraged",
     "agents_allowed": "unknown",
-    "disclosure_format": "none",
+    "disclosure_format": "PR template section 'AI model'",
     "co_author_trailer_for_ai": "unspecified",
     "gates": [],
     "pr_creation_policy": "all",
-    "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
-    "quote_kind": "summary",
-    "source_url": "https://github.com/trpc/trpc",
-    "last_verified": "2026-10-21"
+    "quote": "The AI model that wrote or helped with this change",
+    "quote_kind": "verbatim",
+    "source_url": "https://github.com/trpc/trpc/blob/main/.github/PULL_REQUEST_TEMPLATE.md",
+    "last_verified": "2026-12-23",
+    "notes": "Template asks for the model, or None (added 2026-11-02). No text says it is mandatory. AGENTS.md tells agents to name the AI model in PR bodies."
   },
   {
     "project": "Twenty",
@@ -1559,13 +1677,16 @@
     "stance": "no-policy",
     "agents_allowed": "unknown",
     "disclosure_format": "none",
-    "co_author_trailer_for_ai": "unspecified",
-    "gates": [],
-    "pr_creation_policy": "all",
+    "co_author_trailer_for_ai": "forbidden",
+    "gates": [
+      "PRs limited to collaborators (repo setting)"
+    ],
+    "pr_creation_policy": "collaborators_only",
     "quote": "No AI contribution policy found in CONTRIBUTING, AGENTS.md or the PR template.",
     "quote_kind": "summary",
     "source_url": "https://github.com/twentyhq/twenty",
-    "last_verified": "2026-10-21"
+    "last_verified": "2026-12-23",
+    "notes": "AGENTS.md: commits must not carry AI attribution; CI rejects @anthropic.com co-author trailers. No contributor AI policy."
   },
   {
     "project": "Vercel AI SDK",
@@ -1582,7 +1703,7 @@
     "quote": "No contributor AI policy; the maintainers run their own agents on open issues and discourage PRs fixing issues filed by others.",
     "quote_kind": "summary",
     "source_url": "https://github.com/vercel/ai/blob/main/CONTRIBUTING.md",
-    "last_verified": "2026-10-21",
+    "last_verified": "2026-12-23",
     "notes": "CONTRIBUTING: \"We use our own specialized agents to work on open issues\"."
   },
   {
@@ -1591,16 +1712,18 @@
     "ecosystem": "python",
     "stance": "disclose-required",
     "agents_allowed": "supervised",
-    "disclosure_format": "PR description plus test evidence",
-    "co_author_trailer_for_ai": "unspecified",
+    "disclosure_format": "PR template checkbox plus statement in PR description, with test evidence",
+    "co_author_trailer_for_ai": "required",
     "gates": [],
     "sanctions": [
-      "pure-agent PRs closed"
+      "pure-agent PRs closed",
+      "automatic banning for policy breaches"
     ],
     "quote": "No pure-agent PRs; disclose AI use and show test evidence.",
     "quote_kind": "summary",
     "source_url": "https://github.com/vllm-project/vllm/blob/main/AGENTS.md",
-    "last_verified": "2026-11-11"
+    "last_verified": "2026-12-23",
+    "notes": "AGENTS.md: breaching the contribution policy can result in automatic banning. docs/contributing/agent-workflow.md: add attribution trailers such as Co-authored-by; PR description must state AI assistance."
   },
   {
     "project": "Zig",
@@ -1614,11 +1737,11 @@
     "sanctions": [
       "contribution discarded"
     ],
-    "quote": "AI-based contributions have no value and will be discarded; the ban extends to LLM-assisted editing.",
-    "quote_kind": "summary",
-    "source_url": "https://www.infoq.com/news/2026/09/andrew-kelley-zig-no-ai/",
+    "quote": "No LLM-generated content, whether it be code or prose.",
+    "quote_kind": "verbatim",
+    "source_url": "https://ziglang.org/code-of-conduct/",
     "policy_date": "2026-09",
-    "last_verified": "2026-10-21",
-    "notes": "Source is press coverage of the maintainer's statement."
+    "last_verified": "2026-12-23",
+    "notes": "Primary source is the Code of Conduct's Strict No LLM / No AI Policy, covering the Codeberg org, IRC and Zulip: no LLM code or prose, editing, translation, brainstorming or bug finding. Previously sourced from https://www.infoq.com/news/2026/09/andrew-kelley-zig-no-ai/. Source is press coverage of the maintainer's statement."
   }
 ]

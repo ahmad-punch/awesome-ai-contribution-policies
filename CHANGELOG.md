@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Re-verified all 94 entries last checked before 2026-11-23 against their live sources; 41 changed. Among them: SQLite lifted its ban, QEMU relaxed its ban to restricted rules, Godot is recorded as restricted rather than a ban, Node.js now requires disclosure, pydantic accepts only trivial outside fixes, and curl and FastAPI gained policies. Several repositories now limit pull requests to collaborators, including the MCP specification repository.
+- Zig cites the strict no-LLM policy in its Code of Conduct instead of a news article.
+- Dependencies and CI actions updated.
 - Corrected seven entries after re-reading their sources: Gitea, Shaka Player, Gemara, Documenso, OpenHands, Hugging Face Transformers and OpenJDK. Their `source_url` now points at the exact file and `last_verified` is 2026-12-16.
 - Gemara is now keyed as `gemaraproj/gemara` (moved from `ossf/gemara`).
 - OpenJDK now cites the primary policy page on openjdk.org instead of press coverage.

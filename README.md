@@ -18,37 +18,39 @@ Disclosure      required: One sentence in the PR description
 Co-authored-by  forbidden for AI tools
 Agents allowed  unknown
 Gates           no large AI-generated PRs
-Sanctions       PR closed
+Sanctions       PR closed; repeated violations: loss of access to Kubernetes
+                GitHub orgs
 Quote           "This PR was written in part with the assistance of generative
                 AI"
-Notes           The quoted sentence is the accepted disclosure.
+Notes           AI Guidance moved to the Contributing page. Since 2026-12-14
+                repeated violations may cost access to the GitHub orgs.
                 Assisted-by/co-developed trailers are forbidden, as are AI
-                commit messages. Review replies must be written without AI or
+                commit messages. Review replies must not rely solely on AI or
                 the PR is closed.
-Source          https://www.kubernetes.dev/docs/guide/pull-requests/#ai-guidance
-Last verified   2026-10-21
+Source          https://www.kubernetes.dev/docs/guide/contributing/#ai-guidance
+Last verified   2026-12-23
 ```
 
 ## Why
 
 Projects disagree sharply about AI-written code. Some ban it, some want an `Assisted-by:` trailer, and some forbid exactly that trailer and want one sentence in the PR body instead. Getting it wrong gets a PR closed or an account blocked. The rules live in CONTRIBUTING files, AGENTS.md files, PR templates, mailing-list votes and blog posts. This repo collects them in one validated JSON file so people and tools can check before they open a PR.
 
-Every entry was last verified on or before 2026-12-16. Policies change fast; always read the linked source before contributing.
+Every entry was last verified on or before 2026-12-23. Policies change fast; always read the linked source before contributing.
 
 ## Summary
 
 | Stance | Projects | Meaning |
 |---|---:|---|
-| [Ban](#ban) | 9 | AI-generated contributions are refused, sometimes with narrow exceptions. |
-| [Restricted](#restricted) | 2 | AI may assist, but creating code or running agents is limited or forbidden. |
-| [Disclosure required](#disclosure-required) | 21 | AI help is allowed if you declare it in the format the project asks for. |
-| [Disclosure encouraged](#disclosure-encouraged) | 4 | AI help is allowed; declaring it is appreciated but optional. |
-| [Neutral](#neutral) | 18 | The project addresses AI only through accountability or process rules. |
+| [Ban](#ban) | 6 | AI-generated contributions are refused, sometimes with narrow exceptions. |
+| [Restricted](#restricted) | 4 | AI may assist, but creating code or running agents is limited or forbidden. |
+| [Disclosure required](#disclosure-required) | 24 | AI help is allowed if you declare it in the format the project asks for. |
+| [Disclosure encouraged](#disclosure-encouraged) | 5 | AI help is allowed; declaring it is appreciated but optional. |
+| [Neutral](#neutral) | 19 | The project addresses AI only through accountability or process rules. |
 | [Encouraged](#encouraged) | 2 | The project actively welcomes AI-assisted work. |
-| [No published policy](#no-published-policy) | 45 | No AI rule found in CONTRIBUTING, AGENTS.md or the PR template. Normal review rules apply. |
+| [No published policy](#no-published-policy) | 41 | No AI rule found in CONTRIBUTING, AGENTS.md or the PR template. Normal review rules apply. |
 | **Total** | **101** | |
 
-4 projects explicitly forbid AI `Co-authored-by` trailers. 8 repos have switched GitHub's pull request creation setting to collaborators only, so outside contributors can only file issues.
+11 projects explicitly forbid AI `Co-authored-by` trailers. 12 repos have switched GitHub's pull request creation setting to collaborators only, so outside contributors can only file issues.
 
 ## Policies by stance
 
@@ -60,13 +62,10 @@ AI-generated contributions are refused, sometimes with narrow exceptions.
 |---|---|---|---|---|---|
 | GCC (`gcc.gnu.org/git/gcc`) | C/C++ | Assisted-by: commit trailer (insignificant changes only) | no | – | [gcc.gnu.org](https://gcc.gnu.org/ai-policy.html) |
 | [Gentoo](https://github.com/gentoo/gentoo) | Distro | n/a (banned) | no | – | [wiki.gentoo.org](https://wiki.gentoo.org/wiki/Project:Council/AI_policy) |
-| [Godot Engine](https://github.com/godotengine/godot) | C/C++ | PR description | no | contributors with 3 or fewer merged PRs need permission for features and refactors | [godotengine.org](https://godotengine.org/article/contribution-policy-2026/) |
 | [NetBSD](https://github.com/NetBSD/src) | C/C++ | n/a (banned) | no | prior written approval from core | [netbsd.org](https://netbsd.org/developers/commit-guidelines.html) |
 | [OpenJDK](https://github.com/openjdk/jdk) | Java | n/a (banned); PR checkbox affirms compliance | no | – | [openjdk.org](https://openjdk.org/legal/ai) |
-| QEMU (`gitlab.com/qemu-project/qemu`) | C/C++ | n/a (banned) | no | – | [qemu.org](https://www.qemu.org/docs/master/devel/code-provenance.html) |
 | [SDL](https://github.com/libsdl-org/SDL) | C/C++ | n/a (banned) | no | – | [discourse.libsdl.org](https://discourse.libsdl.org/t/sdl-policy-added-to-the-pr-template-and-an-agents-md-refusing-ai-contributions/67256) |
-| SQLite (`sqlite.org/src`) | C/C++ | n/a (banned) | no | – | [sqlite.org](https://sqlite.org/src/doc/trunk/AGENTS.md) |
-| Zig (`codeberg.org/ziglang/zig`) | Zig | n/a (banned) | no | – | [infoq.com](https://www.infoq.com/news/2026/09/andrew-kelley-zig-no-ai/) |
+| Zig (`codeberg.org/ziglang/zig`) | Zig | n/a (banned) | no | – | [ziglang.org](https://ziglang.org/code-of-conduct/) |
 
 ### Restricted
 
@@ -74,7 +73,9 @@ AI may assist, but creating code or running agents is limited or forbidden.
 
 | Project | Ecosystem | Disclosure format | Agents allowed | Gates | Source |
 |---|---|---|---|---|---|
+| [Godot Engine](https://github.com/godotengine/godot) | C/C++ | PR description: say which parts were not fully authored by you | no | contributors with 3 or fewer merged PRs need permission for features and refactors | [contributing.godotengine.org](https://contributing.godotengine.org/en/latest/development/contribution_rules.html#ai-assisted-contributions) |
 | [Home Assistant](https://github.com/home-assistant/core) | Python | none | no | – | [developers.home-assistant.io](https://developers.home-assistant.io/blog/2026/07/20/ai-policy/) |
+| QEMU (`gitlab.com/qemu-project/qemu`) | C/C++ | AI-used-for: trailer before Signed-off-by | no | commit messages, issues and review replies must be human-written; no large LLM-written functional changes; small AI bugfixes (<10 lines) need disclosure | [qemu.org](https://www.qemu.org/docs/master/devel/llm-usage.html) |
 | [Rust](https://github.com/rust-lang/rust) | Rust | PR description | no | LLM-created code must be pre-arranged, non-critical and tested | [blog.rust-lang.org](https://blog.rust-lang.org/inside-rust/2026/08/05/rust-langrust-is-adopting-an-llm-policy/) |
 
 ### Disclosure required
@@ -83,27 +84,30 @@ AI help is allowed if you declare it in the format the project asks for.
 
 | Project | Ecosystem | Disclosure format | Agents allowed | Gates | Source |
 |---|---|---|---|---|---|
-| [Apache Airflow](https://github.com/apache/airflow) | Python | Generated-by: disclosure | unknown | – | [github.com](https://github.com/apache/airflow/blob/main/contributing-docs/05_pull_requests.rst#gen-ai-assisted-contributions) |
+| [Apache Airflow](https://github.com/apache/airflow) | Python | PR template Gen-AI checkbox plus Generated-by: [Tool Name] line | unknown | – | [github.com](https://github.com/apache/airflow/blob/main/contributing-docs/05_pull_requests.rst#gen-ai-assisted-contributions) |
 | [Coder](https://github.com/coder/coder) | Go | PR description | supervised | AI-primary PRs need a human account and evidence of testing | [coder.com](https://coder.com/docs/about/contributing/AI_CONTRIBUTING) |
-| [crewAI](https://github.com/crewAIInc/crewAI) | Python | llm-generated label on the PR | unknown | linked open issue | [github.com](https://github.com/crewAIInc/crewAI/blob/main/.github/CONTRIBUTING.md) |
+| [crewAI](https://github.com/crewAIInc/crewAI) | Python | llm-generated label on the PR | unknown | first-time contributors must link an open issue | [github.com](https://github.com/crewAIInc/crewAI/blob/main/.github/CONTRIBUTING.md) |
+| [curl](https://github.com/curl/curl) | C/C++ | Reports: reveal AI use (required). Pull requests: no disclosure rule stated | unknown | – | [github.com](https://github.com/curl/curl/blob/master/docs/CONTRIBUTE.md#on-ai-use-in-curl) |
 | [Django](https://github.com/django/django) | Python | PR description: tool, version and usage | unknown | – | [docs.djangoproject.com](https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/submitting-patches/) |
-| [Ghostty](https://github.com/ghostty-org/ghostty) | Zig | PR description: tool and extent | supervised | – | [raw.githubusercontent.com](https://raw.githubusercontent.com/ghostty-org/ghostty/main/AI_POLICY.md) |
+| Fedora (`forge.fedoraproject.org/council/docs`) | Distro | Assisted-by: trailer recommended; MUST disclose if significant content is tool-produced | unknown | – | [forge.fedoraproject.org](https://forge.fedoraproject.org/council/docs/commit/823e93b640dea2205d6df2bc51586552a52898d7) |
+| [Ghostty](https://github.com/ghostty-org/ghostty) | Zig | State the tool and extent of AI use (all AI usage, any form) | supervised | vouch required for first-time contributors; unvouched PRs auto-closed | [raw.githubusercontent.com](https://raw.githubusercontent.com/ghostty-org/ghostty/main/AI_POLICY.md) |
 | [Gitea](https://github.com/go-gitea/gitea) | Go | Disclose clearly; agents add Assisted-by: trailer to commits and PR description | unknown | – | [github.com](https://github.com/go-gitea/gitea/blob/main/CONTRIBUTING.md) |
-| [Haystack](https://github.com/deepset-ai/haystack) | Python | Disclaimer in PR if fully AI-generated | unknown | one open PR until the first is approved | [github.com](https://github.com/deepset-ai/haystack/blob/main/CONTRIBUTING.md#using-ai-assistants-to-contribute) |
-| [Kubeflow](https://github.com/kubeflow) | Multi | Assisted-by footer | supervised | – | [kubeflow.org](https://www.kubeflow.org/docs/about/ai_policy/) |
-| [Kubernetes](https://github.com/kubernetes/kubernetes) | Go | One sentence in the PR description | unknown | no large AI-generated PRs | [kubernetes.dev](https://www.kubernetes.dev/docs/guide/pull-requests/#ai-guidance) |
-| [Linux kernel](https://github.com/torvalds/linux) | C/C++ | Assisted-by: LLM [TOOL] commit trailer | supervised | – | [docs.kernel.org](https://docs.kernel.org/process/coding-assistants.html) |
-| [LLVM](https://github.com/llvm/llvm-project) | C/C++ | Assisted-by: commit trailer | supervised | no AI on good first issues | [llvm.org](https://llvm.org/docs/AIToolPolicy.html) |
-| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | Python | PR description | unknown | assigned by a maintainer or issue labelled help wanted | [github.com](https://github.com/modelcontextprotocol/python-sdk/blob/main/CONTRIBUTING.md#ai-assisted-contributions) |
-| Mesa (`gitlab.freedesktop.org/mesa/mesa`) | C/C++ | Assisted-by: TOOL (MODEL) or Generated-by: trailer | supervised | – | [docs.mesa3d.org](https://docs.mesa3d.org/submittingpatches.html) |
-| [Model Context Protocol (spec)](https://github.com/modelcontextprotocol/modelcontextprotocol) | Multi | PR description (free text, with extent) | supervised | – | [raw.githubusercontent.com](https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/AI_POLICY.md) |
-| [Node.js](https://github.com/nodejs/node) | JS/TS | Assisted-By trailer (proposed) | unknown | – | [hackmd.io](https://hackmd.io/@openjs-nodejs/r1K17WfjZg) |
+| [Haystack](https://github.com/deepset-ai/haystack) | Python | Disclaimer in PR if fully AI-generated | unknown | community contributors: one open PR at a time | [github.com](https://github.com/deepset-ai/haystack/blob/main/CONTRIBUTING.md#using-ai-assistants-to-contribute) |
+| [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) | Python | PR description: disclose agent involvement; '### Agent review' section | yes | linked issue labelled accepted (qualified contributors exempt) | [github.com](https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/AGENTS.md) |
+| [Kubeflow](https://github.com/kubeflow) | Multi | PR description note or Assisted-by:/Co-authored-by: footer, if substantially AI-generated | supervised | – | [kubeflow.org](https://www.kubeflow.org/docs/about/ai_policy/) |
+| [Kubernetes](https://github.com/kubernetes/kubernetes) | Go | One sentence in the PR description | unknown | no large AI-generated PRs | [kubernetes.dev](https://www.kubernetes.dev/docs/guide/contributing/#ai-guidance) |
+| [Linux kernel](https://github.com/torvalds/linux) | C/C++ | Cover letter and changelog: name tools and prompts used (Assisted-by tag dropped) | supervised | – | [docs.kernel.org](https://docs.kernel.org/process/generated-content.html) |
+| [LLVM](https://github.com/llvm/llvm-project) | C/C++ | PR description, commit message (e.g. Assisted-by: trailer) or next to AI text | supervised | no AI on good first issues; PR descriptions must be human-written | [llvm.org](https://llvm.org/docs/AIToolPolicy.html) |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | Python | One line in the PR description, issue or comment | supervised | assigned by a maintainer or issue labelled help wanted | [github.com](https://github.com/modelcontextprotocol/python-sdk/blob/main/CONTRIBUTING.md#ai-assisted-contributions) |
+| Mesa (`gitlab.freedesktop.org/mesa/mesa`) | C/C++ | Assisted-by: LLM or Generated-by: LLM trailer; do not name the model | supervised | – | [docs.mesa3d.org](https://docs.mesa3d.org/submittingpatches.html) |
+| [Model Context Protocol (spec)](https://github.com/modelcontextprotocol/modelcontextprotocol) | Multi | PR description (free text, with extent) | supervised | only modelcontextprotocol org members may open pull requests | [raw.githubusercontent.com](https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/AI_POLICY.md) |
+| [Node.js](https://github.com/nodejs/node) | JS/TS | Disclose AI use and your own verification (PR description; avoid brand names in commits) | supervised | no AI on good first issues; new contributors should avoid AI agents; no automated PRs without prior approval | [github.com](https://github.com/nodejs/node/blob/main/doc/contributing/ai-guidelines.md) |
 | [PostHog](https://github.com/PostHog/posthog) | Python | "Agent context" section of the PR template | supervised | – | [raw.githubusercontent.com](https://raw.githubusercontent.com/PostHog/posthog/master/AI_POLICY.md) |
 | [posthog-js](https://github.com/PostHog/posthog-js) | JS/TS | PR template: agent and model | supervised | – | [github.com](https://github.com/PostHog/posthog-js/blob/main/AI_POLICY.md) |
-| [pytest](https://github.com/pytest-dev/pytest) | Python | Co-authored-by trailer | supervised | – | [github.com](https://github.com/pytest-dev/pytest/blob/main/CONTRIBUTING.rst#aillm-assisted-contributions-policy) |
+| [pytest](https://github.com/pytest-dev/pytest) | Python | Co-authored-by or Assisted-by: trailer naming tool and model | supervised | – | [github.com](https://github.com/pytest-dev/pytest/blob/main/CONTRIBUTING.rst#aillm-assisted-contributions-policy) |
 | [Shaka Player](https://github.com/shaka-project/shaka-player) | JS/TS | Attribution in commit message via Co-Authored-By trailer | supervised | – | [github.com](https://github.com/shaka-project/shaka-player/blob/main/CONTRIBUTING.md) |
 | [Storybook](https://github.com/storybookjs/storybook) | JS/TS | PR description: name the AI tool | supervised | – | [storybook.js.org](https://storybook.js.org/docs/10.4/contribute.md) |
-| [vLLM](https://github.com/vllm-project/vllm) | Python | PR description plus test evidence | supervised | – | [github.com](https://github.com/vllm-project/vllm/blob/main/AGENTS.md) |
+| [vLLM](https://github.com/vllm-project/vllm) | Python | PR template checkbox plus statement in PR description, with test evidence | supervised | – | [github.com](https://github.com/vllm-project/vllm/blob/main/AGENTS.md) |
 
 ### Disclosure encouraged
 
@@ -111,10 +115,11 @@ AI help is allowed; declaring it is appreciated but optional.
 
 | Project | Ecosystem | Disclosure format | Agents allowed | Gates | Source |
 |---|---|---|---|---|---|
-| [CPython](https://github.com/python/cpython) | Python | PR description (appreciated, not required) | unknown | – | [devguide.python.org](https://devguide.python.org/getting-started/ai-tools/) |
+| [CPython](https://github.com/python/cpython) | Python | PR description (appreciated, not required) | unknown | issues labelled easy reserved for work done without AI | [devguide.python.org](https://devguide.python.org/getting-started/ai-tools/) |
 | Debian (`salsa.debian.org/debian`) | Distro | Encouraged, format unspecified | unknown | – | [debian.org](https://www.debian.org/vote/2026/vote_002) |
-| Fedora (`forge.fedoraproject.org/council/docs`) | Distro | Assisted-by: <tool> trailer for significant AI involvement | unknown | – | [forge.fedoraproject.org](https://forge.fedoraproject.org/council/docs/commit/823e93b640dea2205d6df2bc51586552a52898d7) |
 | [Gemara](https://github.com/gemaraproj/gemara) | Go | PR template checkbox: content created with AI assistance | unknown | – | [github.com](https://github.com/gemaraproj/gemara/blob/main/.github/pull_request_template.md) |
+| [LlamaIndex](https://github.com/run-llama/llama_index) | Python | Highlight where AI was used and how verified; no fixed format | supervised | – | [github.com](https://github.com/run-llama/llama_index/blob/main/CONTRIBUTING.md#how-to-use-ai-when-contributing) |
+| [tRPC](https://github.com/trpc/trpc) | JS/TS | PR template section 'AI model' | unknown | – | [github.com](https://github.com/trpc/trpc/blob/main/.github/PULL_REQUEST_TEMPLATE.md) |
 
 ### Neutral
 
@@ -124,22 +129,23 @@ The project addresses AI only through accountability or process rules.
 |---|---|---|---|---|---|
 | [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | JS/TS | none | unknown | approved issue | [github.com](https://github.com/Mintplex-Labs/anything-llm/blob/master/CONTRIBUTING.md) |
 | [cal.diy (Cal.com)](https://github.com/calcom/cal.diy) | JS/TS | none | unknown | – | [github.com](https://github.com/calcom/cal.diy/blob/main/CONTRIBUTING.md) |
-| [curl](https://github.com/curl/curl) | C/C++ | none | unknown | – | [curl.se](https://curl.se/docs/bugbounty.html) |
-| [Dify](https://github.com/langgenius/dify) | Python | none | unknown | – | [github.com](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md#ai-assisted-contributions) |
+| [Dify](https://github.com/langgenius/dify) | Python | none | unknown | max 3 open PRs without write access (incl. drafts) | [github.com](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md#ai-assisted-contributions) |
 | [Documenso](https://github.com/documenso/documenso) | JS/TS | none | unknown | external PRs paused; trusted contributors only | [github.com](https://github.com/documenso/documenso/blob/main/CONTRIBUTING.md) |
+| [FastAPI](https://github.com/fastapi/fastapi) | Python | none | unknown | – | [tiangolo.com](https://tiangolo.com/open-source/contributing/) |
+| [Hono](https://github.com/honojs/hono) | JS/TS | none | unknown | PRs limited to collaborators; file issues instead | [github.com](https://github.com/honojs/hono/blob/main/docs/CONTRIBUTING.md) |
 | [Hugging Face Transformers](https://github.com/huggingface/transformers) | Python | none | unknown | issue triaged or contributions-welcome, or standalone PR with evidence | [github.com](https://github.com/huggingface/transformers/blob/main/CONTRIBUTING.md) |
-| [LangChain](https://github.com/langchain-ai/langchain) | Python | none | unknown | assigned to a maintainer-approved issue | [docs.langchain.com](https://docs.langchain.com/oss/python/contributing/overview) |
-| [LangGraph](https://github.com/langchain-ai/langgraph) | Python | none | unknown | assigned to a maintainer-approved issue | [docs.langchain.com](https://docs.langchain.com/oss/python/contributing/overview) |
+| [LangChain](https://github.com/langchain-ai/langchain) | Python | none | unknown | larger changes: maintainer-approved issue assigned to you (small fixes exempt) | [docs.langchain.com](https://docs.langchain.com/oss/python/contributing/overview) |
+| [LangGraph](https://github.com/langchain-ai/langgraph) | Python | none | unknown | larger changes: maintainer-approved issue assigned to you (small fixes exempt) | [docs.langchain.com](https://docs.langchain.com/oss/python/contributing/overview) |
 | [Linux Foundation](https://github.com/linuxfoundation) | Foundation | none | unknown | – | [linuxfoundation.org](https://www.linuxfoundation.org/legal/generative-ai) |
 | [LiteLLM](https://github.com/BerriAI/litellm) | Python | none | unknown | – | [github.com](https://github.com/BerriAI/litellm/blob/main/AGENTS.md) |
-| [LlamaIndex](https://github.com/run-llama/llama_index) | Python | none | unknown | – | [github.com](https://github.com/run-llama/llama_index/blob/main/CONTRIBUTING.md#how-to-use-ai-when-contributing) |
 | [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) | JS/TS | none | unknown | comment on the issue to get assigned | [github.com](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/CONTRIBUTING.md) |
 | [Mozilla Firefox](https://github.com/mozilla-firefox/firefox) | C/C++ | none | unknown | – | [firefox-source-docs.mozilla.org](https://firefox-source-docs.mozilla.org/contributing/ai-coding.html) |
-| [Next.js](https://github.com/vercel/next.js) | JS/TS | none | unknown | human-written PR description | [raw.githubusercontent.com](https://raw.githubusercontent.com/vercel/next.js/canary/contributing.md) |
+| [Next.js](https://github.com/vercel/next.js) | JS/TS | none | unknown | human-written PR description | [github.com](https://github.com/vercel/next.js/blob/canary/.github/pull_request_template.md) |
 | [Open WebUI](https://github.com/open-webui/open-webui) | Python | PR template checkbox | unknown | – | [github.com](https://github.com/open-webui/open-webui/blob/main/.github/pull_request_template.md) |
 | [OpenHands](https://github.com/OpenHands/OpenHands) | Python | PR template: HUMAN note by contributor, AGENT section by agents | supervised | linked issue labelled ready-for-dev; human-written HUMAN note in PR description | [github.com](https://github.com/OpenHands/OpenHands/blob/main/.github/pull_request_template.md) |
 | [promptfoo](https://github.com/promptfoo/promptfoo) | JS/TS | none | unknown | – | [github.com](https://github.com/promptfoo/promptfoo/blob/main/AGENTS.md) |
-| [Pydantic](https://github.com/pydantic/pydantic) | Python | none | unknown | – | [github.com](https://github.com/pydantic/pydantic/blob/main/CONTRIBUTING.md#ai-policy) |
+| [React Email](https://github.com/resend/react-email) | JS/TS | none | supervised | issue or agreed RFC first for external PRs; no mass-submitted low-quality PRs | [github.com](https://github.com/resend/react-email/blob/canary/CONTRIBUTING.md#ai-assisted-contributions) |
+| SQLite (`sqlite.org/src`) | C/C++ | none (stating AI use is not required) | yes | agents: max 1 bug report per 24h without approval; bug reports need a reproducible test case | [sqlite.org](https://sqlite.org/src/doc/trunk/AGENTS.md) |
 
 ### Encouraged
 
@@ -165,41 +171,37 @@ No AI rule found in CONTRIBUTING, AGENTS.md or the PR template. Normal review ru
 | [Cloudflare Agents](https://github.com/cloudflare/agents) | JS/TS | none | unknown | PRs limited to collaborators; file issues instead | [github.com](https://github.com/cloudflare/agents) |
 | [Crawl4AI](https://github.com/unclecode/crawl4ai) | Python | none | unknown | – | [github.com](https://github.com/unclecode/crawl4ai) |
 | [DeepEval](https://github.com/confident-ai/deepeval) | Python | none | unknown | – | [github.com](https://github.com/confident-ai/deepeval) |
-| [Drizzle ORM](https://github.com/drizzle-team/drizzle-orm) | JS/TS | none | unknown | signed commits | [github.com](https://github.com/drizzle-team/drizzle-orm) |
+| [Drizzle ORM](https://github.com/drizzle-team/drizzle-orm) | JS/TS | none | unknown | signed commits; PRs limited to collaborators (repo setting) | [github.com](https://github.com/drizzle-team/drizzle-orm) |
 | [E2B](https://github.com/e2b-dev/E2B) | Multi | none | unknown | – | [github.com](https://github.com/e2b-dev/E2B) |
-| [FastAPI](https://github.com/fastapi/fastapi) | Python | none | unknown | – | [github.com](https://github.com/fastapi/fastapi) |
 | [FastMCP (TypeScript)](https://github.com/punkpeye/fastmcp) | JS/TS | none | unknown | – | [github.com](https://github.com/punkpeye/fastmcp) |
 | [Firecrawl](https://github.com/firecrawl/firecrawl) | JS/TS | none | unknown | – | [github.com](https://github.com/firecrawl/firecrawl) |
 | [Formbricks](https://github.com/formbricks/formbricks) | JS/TS | none | unknown | PRs limited to collaborators; file issues instead | [github.com](https://github.com/formbricks/formbricks) |
 | [Go](https://github.com/golang/go) | Go | none | unknown | – | [go.dev](https://go.dev/doc/contribute) |
-| [Hono](https://github.com/honojs/hono) | JS/TS | none | unknown | PRs limited to collaborators; file issues instead | [github.com](https://github.com/honojs/hono/commit/d4542eeb11efb9f1d1450bfb4ba54eb8b0e8e19f) |
 | [Infisical](https://github.com/Infisical/infisical) | JS/TS | none | unknown | – | [github.com](https://github.com/Infisical/infisical) |
 | [Inngest JS SDK](https://github.com/inngest/inngest-js) | JS/TS | none | unknown | – | [github.com](https://github.com/inngest/inngest-js) |
-| [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) | Python | none | unknown | issue labelled accepted | [github.com](https://github.com/UKGovernmentBEIS/inspect_ai) |
 | [LangChain.js](https://github.com/langchain-ai/langchainjs) | JS/TS | none | unknown | – | [github.com](https://github.com/langchain-ai/langchainjs) |
 | [Langfuse](https://github.com/langfuse/langfuse) | JS/TS | none | unknown | – | [github.com](https://github.com/langfuse/langfuse) |
 | [Mastra](https://github.com/mastra-ai/mastra) | JS/TS | none | unknown | PRs limited to collaborators; file issues instead | [github.com](https://github.com/mastra-ai/mastra) |
 | [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | JS/TS | none | unknown | PRs limited to collaborators; file issues instead | [github.com](https://github.com/modelcontextprotocol/inspector) |
 | [MCP servers](https://github.com/modelcontextprotocol/servers) | Multi | none | unknown | PRs limited to collaborators; file issues instead | [github.com](https://github.com/modelcontextprotocol/servers/blob/main/CONTRIBUTING.md) |
 | [MCP-Nest](https://github.com/rekog-labs/MCP-Nest) | JS/TS | none | unknown | – | [github.com](https://github.com/rekog-labs/MCP-Nest) |
-| [MLflow](https://github.com/mlflow/mlflow) | Python | none | unknown | issue labelled ready | [github.com](https://github.com/mlflow/mlflow) |
+| [MLflow](https://github.com/mlflow/mlflow) | Python | none | unknown | community PRs only for assigned feature requests labelled ready | [github.com](https://github.com/mlflow/mlflow) |
 | [NestJS](https://github.com/nestjs/nest) | JS/TS | none | unknown | – | [github.com](https://github.com/nestjs/nest) |
 | [NestJS GraphQL](https://github.com/nestjs/graphql) | JS/TS | none | unknown | – | [github.com](https://github.com/nestjs/graphql) |
 | [NestJS Swagger](https://github.com/nestjs/swagger) | JS/TS | none | unknown | – | [github.com](https://github.com/nestjs/swagger) |
-| [Novu](https://github.com/novuhq/novu) | JS/TS | none | unknown | – | [github.com](https://github.com/novuhq/novu) |
+| [Novu](https://github.com/novuhq/novu) | JS/TS | none | unknown | PRs limited to collaborators (repo setting) | [github.com](https://github.com/novuhq/novu) |
 | [Ollama](https://github.com/ollama/ollama) | Go | none | unknown | – | [github.com](https://github.com/ollama/ollama) |
 | [OpenAI Agents SDK (JS)](https://github.com/openai/openai-agents-js) | JS/TS | none | unknown | PRs limited to collaborators; file issues instead | [github.com](https://github.com/openai/openai-agents-js) |
+| [Pydantic](https://github.com/pydantic/pydantic) | Python | none | unknown | external PRs not accepted except trivial fixes | [github.com](https://github.com/pydantic/pydantic/blob/main/CONTRIBUTING.md) |
 | [Pydantic AI](https://github.com/pydantic/pydantic-ai) | Python | none | unknown | assignment to the issue | [github.com](https://github.com/pydantic/pydantic-ai) |
 | [RAGFlow](https://github.com/infiniflow/ragflow) | Python | none | unknown | – | [github.com](https://github.com/infiniflow/ragflow) |
-| [React Email](https://github.com/resend/react-email) | JS/TS | none | unknown | – | [github.com](https://github.com/resend/react-email) |
 | [Ruby](https://github.com/ruby/ruby) | Ruby | none | unknown | – | [github.com](https://github.com/ruby/ruby) |
 | [Stagehand](https://github.com/browserbase/stagehand) | JS/TS | none | unknown | – | [github.com](https://github.com/browserbase/stagehand) |
 | [Supabase](https://github.com/supabase/supabase) | JS/TS | none | unknown | features need a GitHub Discussion first | [github.com](https://github.com/supabase/supabase) |
 | [Supabase Edge Runtime](https://github.com/supabase/edge-runtime) | Rust | none | unknown | – | [github.com](https://github.com/supabase/edge-runtime) |
 | [supabase-js](https://github.com/supabase/supabase-js) | JS/TS | none | unknown | – | [github.com](https://github.com/supabase/supabase-js) |
 | [Trigger.dev](https://github.com/triggerdotdev/trigger.dev) | JS/TS | none | unknown | contributor must be vouched for first | [github.com](https://github.com/triggerdotdev/trigger.dev/blob/main/CONTRIBUTING.md) |
-| [tRPC](https://github.com/trpc/trpc) | JS/TS | none | unknown | – | [github.com](https://github.com/trpc/trpc) |
-| [Twenty](https://github.com/twentyhq/twenty) | JS/TS | none | unknown | – | [github.com](https://github.com/twentyhq/twenty) |
+| [Twenty](https://github.com/twentyhq/twenty) | JS/TS | none | unknown | PRs limited to collaborators (repo setting) | [github.com](https://github.com/twentyhq/twenty) |
 | [Vercel AI SDK](https://github.com/vercel/ai) | JS/TS | none | unknown | only docs, reproduction and failing-test PRs welcome | [github.com](https://github.com/vercel/ai/blob/main/CONTRIBUTING.md) |
 
 ## How to disclose
@@ -258,7 +260,7 @@ import { getPolicy, listPolicies } from "awesome-ai-contribution-policies";
 
 getPolicy("kubernetes/kubernetes")?.co_author_trailer_for_ai; // "forbidden"
 getPolicy("git@github.com:nestjs/nest.git")?.stance;          // "no-policy"
-listPolicies().filter((p) => p.stance === "ban").length;      // 9
+listPolicies().filter((p) => p.stance === "ban").length;      // 6
 ```
 
 `getPolicy(ref)` accepts `owner/repo`, `host/path` for other forges, or a git remote URL, matches case-insensitively and returns `undefined` when the repo is not listed. `listPolicies()` returns every entry. `parseRemoteUrl(url)` and `detectRemotes({ cwd })` expose the remote detection the CLI uses. Type declarations are included. The raw files are exported as `awesome-ai-contribution-policies/policies.json` and `awesome-ai-contribution-policies/schema.json`.
